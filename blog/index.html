@@ -1,67 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-title-en="Blog · Jinyang An (安锦阳)" data-title-zh="博客 · 安锦阳 (Jinyang An)">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — jarv1sX</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Study notes, technical reflections, and occasional sharing by Jinyang An (安锦阳)." />
+  <meta name="author" content="Jinyang An (安锦阳)" />
+  <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog · Jinyang An (安锦阳)" />
+  <meta property="og:description" content="Study notes, technical reflections, and occasional sharing." />
+  <meta property="og:url" content="https://jarv1sx.github.io/blog/" />
+  <link rel="canonical" href="https://jarv1sx.github.io/blog/" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("site_theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script src="../assets/site.js" defer></script>
+  <title>Blog · Jinyang An (安锦阳)</title>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip_content">Skip to content</a>
 
-<header class="site-header">
-  <div class="container">
-    <div class="site-title"><a href="../">jarv1sX</a></div>
-    <nav class="site-nav">
-      <a href="../">Home</a>
-      <a href="../article/">Articles</a>
-      <a href="../blog/" class="active">Blog</a>
-      <a href="../about-me/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="site-main">
-  <div class="container">
-
-    <h1 class="page-title">Blog</h1>
-
-    <article class="post-card">
-      <div class="post-card-header">
-        <h2 class="post-card-title"><a href="dbs-xulun.html">DBS（一：绪论）</a></h2>
-        <span class="post-card-date">2026.03.14</span>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Jinyang An, back to homepage">
+        <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Jinyang An</span>
+        <span class="handle-pill">@jarv1sX</span>
+      </a>
+      <div class="nav-group">
+        <nav aria-label="Primary navigation">
+          <a href="../index.html" data-i18n="nav_home">Home</a>
+          <a href="../index.html#research" data-i18n="nav_research">Research</a>
+          <a href="../index.html#projects" data-i18n="nav_projects">Projects</a>
+          <a href="index.html" class="active" aria-current="page" data-i18n="nav_blog">Blog</a>
+          <a href="../index.html#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="header-controls">
+          <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch to Chinese">中文</button>
+          <button type="button" class="ctrl-btn icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle color theme">
+            <span aria-hidden="true" id="theme-icon">☾</span>
+          </button>
+        </div>
       </div>
-      <div class="post-card-meta">
-        <span class="post-card-category"><a href="#">Database</a></span>
-        <span>15,398 characters</span>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="page-hero" aria-labelledby="blog-heading">
+      <p class="eyebrow" data-i18n="blog_eyebrow">Notes &amp; Sharing</p>
+      <h1 id="blog-heading" data-i18n="blog_title">Blog</h1>
+      <p class="page-subtitle" data-i18n="blog_sub">
+        Study notes, technical reflections, and occasional thoughts.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter posts by category">
+        <button type="button" class="filter-chip active" data-filter="all" data-i18n="cat_all">All</button>
+        <button type="button" class="filter-chip" data-filter="ai-ml" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</button>
+        <button type="button" class="filter-chip" data-filter="database" data-label-en="Database" data-label-zh="数据库">Database</button>
       </div>
-      <p class="post-card-excerpt">数据库系统概述：四个基本概念，数据库系统三代演变，层次网状数据库系统的发展历程与关键技术要点。</p>
-      <a class="post-card-readmore" href="dbs-xulun.html">Read More &rarr;</a>
-    </article>
+    </section>
 
-    <article class="post-card">
-      <div class="post-card-header">
-        <h2 class="post-card-title"><a href="hello-world.html">Hello world!</a></h2>
-        <span class="post-card-date">2026.03.13</span>
+    <section class="blog-section" aria-label="Blog posts">
+      <div class="blog-list">
+        <article class="blog-card" data-cat="ai-ml">
+          <div class="blog-card-top">
+            <div class="blog-card-meta">
+              <span class="tag-badge" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span>
+              <span data-label-en="Interactive Guide" data-label-zh="交互式图解">Interactive Guide</span>
+            </div>
+            <time class="blog-card-meta" datetime="2026-12-27">2026.12.27</time>
+          </div>
+          <h2><a href="ouro-visual-guide.html">Ouro 详解</a></h2>
+          <p class="blog-card-excerpt">
+            Ouro 循环语言模型（Looped Language Model, arXiv:2510.25741）交互式图解：涵盖参数共享四步循环展开、层内三明治 RMSNorm、退出门累计概率 CDF 停止准则、两阶段训练目标、预填充与解码 KV-Cache 复用对比及 T &gt; 4 深度外推实验分析。
+          </p>
+          <a class="blog-card-more" href="ouro-visual-guide.html" data-i18n="read_more">Read post →</a>
+        </article>
+
+        <article class="blog-card" data-cat="database">
+          <div class="blog-card-top">
+            <div class="blog-card-meta">
+              <span class="tag-badge" data-label-en="Database" data-label-zh="数据库">Database</span>
+              <span data-label-en="~15,400 chars" data-label-zh="约 15,400 字">~15,400 chars</span>
+            </div>
+            <time class="blog-card-meta" datetime="2026-03-14">2026.03.14</time>
+          </div>
+          <h2><a href="dbs-xulun.html">DBS（一：绪论）</a></h2>
+          <p class="blog-card-excerpt">
+            数据库系统概述：四个基本概念（数据、数据库、DBMS、数据库系统）、数据管理技术三阶段演变、概念模型与层次/网状/关系三大数据模型，以及数据库系统三级模式与两级映像体系结构梳理。
+          </p>
+          <a class="blog-card-more" href="dbs-xulun.html" data-i18n="read_more">Read post →</a>
+        </article>
       </div>
-      <div class="post-card-meta">
-        <span class="post-card-category"><a href="#">Uncategorized</a></span>
-        <span>71 characters</span>
-      </div>
-      <p class="post-card-excerpt">Welcome to WordPress. This is your first post. Edit or delete it and start writing.</p>
-      <a class="post-card-readmore" href="hello-world.html">Read More &rarr;</a>
-    </article>
 
-  </div>
-</main>
+      <p id="blog-empty" class="placeholder-note" style="display: none" data-i18n="blog_empty_cat">
+        No posts in this category yet.
+      </p>
+    </section>
+  </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <span class="footer-copy">@jarv1sX</span>
-  </div>
-</footer>
-
+  <footer class="shell footer-inner">
+    <p>© 2026 Jinyang An (安锦阳)</p>
+    <p class="footer-motif" aria-hidden="true"><i></i><i></i><i></i></p>
+    <a href="#top" data-i18n="back_top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

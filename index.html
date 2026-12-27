@@ -1,83 +1,340 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jarv1sX — AI Graduate Student</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Jinyang An (安锦阳), M.S. student in Artificial Intelligence at Anhui University. Research interests in neural network quantization and model compression." />
+  <meta name="author" content="Jinyang An (安锦阳)" />
+  <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jinyang An (安锦阳) · Personal Homepage" />
+  <meta property="og:description" content="M.S. student in Artificial Intelligence at Anhui University. Research interests in neural network quantization and model compression." />
+  <meta property="og:url" content="https://jarv1sx.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://jarv1sx.github.io/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("site_theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
+  <title>Jinyang An (安锦阳) · Personal Homepage</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jinyang An",
+    "alternateName": ["安锦阳", "An Jinyang", "jarv1sX"],
+    "url": "https://jarv1sx.github.io/",
+    "email": "mailto:xixihahaplayer@163.com",
+    "jobTitle": "M.S. Student in Artificial Intelligence",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Anhui University"
+    },
+    "sameAs": [
+      "https://github.com/jarv1sX"
+    ],
+    "knowsAbout": [
+      "Post-Training Quantization",
+      "Model Compression",
+      "Efficient Deep Learning",
+      "Embedded Operating Systems"
+    ]
+  }
+  </script>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip_content">Skip to content</a>
 
-<header class="site-header">
-  <div class="container">
-    <div class="site-title"><a href="./">jarv1sX</a></div>
-    <nav class="site-nav">
-      <a href="./" class="active">Home</a>
-      <a href="article/">Articles</a>
-      <a href="blog/">Blog</a>
-      <a href="about-me/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="site-main">
-  <div class="container">
-
-    <div class="hero-intro">
-      <h1>Hi, I'm jarv1sX</h1>
-      <p class="subtitle">Graduate student in Artificial Intelligence. I think about learning systems, representation, and how machines might one day understand the world better than we do.</p>
-      <div class="links-row">
-        <a href="mailto:#">Email</a>
-        <a href="#">Google Scholar</a>
-        <a href="#">GitHub</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="Jinyang An, back to top">
+        <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Jinyang An</span>
+        <span class="handle-pill">@jarv1sX</span>
+      </a>
+      <div class="nav-group">
+        <nav aria-label="Primary navigation">
+          <a href="#about" data-i18n="nav_about">About</a>
+          <a href="#research" data-i18n="nav_research">Research</a>
+          <a href="#projects" data-i18n="nav_projects">Projects</a>
+          <a href="#experience" data-i18n="nav_exp">Experience</a>
+          <a href="blog/index.html" data-i18n="nav_blog">Blog</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="header-controls">
+          <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch to Chinese">中文</button>
+          <button type="button" class="ctrl-btn icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle color theme">
+            <span aria-hidden="true" id="theme-icon">☾</span>
+          </button>
+        </div>
       </div>
     </div>
+  </header>
 
-    <div class="section">
-      <div class="section-label">Research</div>
-      <p>My research interests lie at the intersection of machine learning, computer vision, and natural language processing. I'm particularly drawn to questions about how models represent knowledge, how they generalize across domains, and how we can build systems that learn more efficiently from less data.</p>
+  <main id="main" class="shell">
+    <!-- Hero -->
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Anhui University · School of Artificial Intelligence</p>
+        <h1 id="name">Jinyang An <span lang="zh-CN">安锦阳</span></h1>
+
+        <p class="bio" data-i18n-html="bio_1">
+          I am an M.S. student in the School of Artificial Intelligence at Anhui University.
+        </p>
+        <p class="bio" data-i18n-html="bio_2">
+          My research interests focus on <span class="blue">neural network quantization</span>, <span class="purple">low-bit calibration stability</span>, and <span class="red">efficient inference</span>.
+        </p>
+        <p class="bio-secondary" data-i18n-html="bio_prev">
+          Previously, I worked as an Operating System Engineer at Li Auto (理想汽车) and received my B.Eng. in Software Engineering from Hebei Normal University.
+        </p>
+
+        <div class="quick-links" aria-label="Profile and contact links">
+          <a href="mailto:xixihahaplayer@163.com" data-i18n="link_email">Email</a>
+          <a href="https://github.com/jarv1sX" target="_blank" rel="noopener">GitHub</a>
+          <a href="#research" data-i18n="link_papers">Research</a>
+          <a href="#projects" data-i18n="link_code">Projects</a>
+          <a href="blog/index.html" data-i18n="link_blog">Blog</a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <div class="portrait-frame">
+          <svg class="portrait-svg" viewBox="0 0 320 380" role="img" aria-label="Monogram card for Jinyang An">
+            <defs>
+              <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="52%" stop-color="#7c3aed" />
+                <stop offset="100%" stop-color="#e11d48" />
+              </linearGradient>
+            </defs>
+            <rect class="svg-bg" width="320" height="380" />
+            <g class="svg-grid" stroke-width="0.7">
+              <line x1="0" y1="76" x2="320" y2="76" />
+              <line x1="0" y1="152" x2="320" y2="152" />
+              <line x1="0" y1="228" x2="320" y2="228" />
+              <line x1="0" y1="304" x2="320" y2="304" />
+              <line x1="64" y1="0" x2="64" y2="380" />
+              <line x1="128" y1="0" x2="128" y2="380" />
+              <line x1="192" y1="0" x2="192" y2="380" />
+              <line x1="256" y1="0" x2="256" y2="380" />
+            </g>
+            <path class="svg-curve" d="M 38 294 C 95 282, 138 222, 184 166 C 218 124, 248 96, 282 88"
+                  fill="none" stroke-width="1.6" stroke-dasharray="4 4" />
+            <path d="M 38 294 L 88 294 L 88 244 L 136 244 L 136 190 L 184 190 L 184 136 L 232 136 L 232 88 L 282 88"
+                  fill="none" stroke="url(#accentGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="88" cy="244" r="3.2" fill="#2563eb" />
+            <circle cx="184" cy="190" r="3.2" fill="#7c3aed" />
+            <circle cx="232" cy="88" r="3.2" fill="#e11d48" />
+            <rect class="svg-border" x="24" y="24" width="272" height="332" rx="11" fill="none" stroke-width="1.1" />
+            <text class="svg-meta" x="42" y="58" font-family="Cascadia Mono, Consolas, monospace" font-size="10.8" font-weight="600" letter-spacing="1.1">FP32 → INT8 / INT4</text>
+            <text class="svg-title" x="42" y="196" font-family="Segoe UI, Inter, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">JA</text>
+            <text class="svg-sub" x="42" y="223" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600">安锦阳 · Jinyang An</text>
+            <text class="svg-foot" x="42" y="334" font-family="Cascadia Mono, Consolas, monospace" font-size="10.2" font-weight="600" letter-spacing="0.6">QUANTIZATION · EFFICIENT AI</text>
+          </svg>
+        </div>
+        <figcaption data-i18n="portrait_caption">School of AI · Hefei, China</figcaption>
+      </figure>
+    </section>
+
+    <!-- Publications & Manuscripts -->
+    <section class="publications-section section" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title" data-i18n="sec_research">Publications &amp; Manuscripts</h2>
+        <p data-i18n="sec_research_sub">Formal publications will be added as research progresses</p>
+      </div>
+
+      <div class="publication-list">
+        <article class="paper" aria-labelledby="calib-title">
+          <figure class="paper-media">
+            <div class="media-frame">
+              <svg viewBox="0 0 480 280" role="img" aria-label="W4A4 calibration spike sweep from 1x to 32x showing MinMax collapse to 9.89% while P99.9 stays 95.89% and MSE retains 94.72%">
+                <rect class="svg-bg" width="480" height="280" />
+                <text class="svg-sub" x="24" y="30" font-family="Cascadia Mono, Consolas, monospace" font-size="10.8" font-weight="600">W4A4 SINGLE-SCALAR FAULT SWEEP (γ ∈ {1, 2, 4, 8, 16, 32})</text>
+                <g class="svg-grid" stroke-width="1">
+                  <line x1="56" y1="58" x2="436" y2="58" />
+                  <line x1="56" y1="138" x2="436" y2="138" />
+                  <line x1="56" y1="218" x2="436" y2="218" />
+                </g>
+                <line class="svg-axis" x1="56" y1="54" x2="56" y2="218" stroke-width="1.2" />
+                <line class="svg-axis" x1="56" y1="218" x2="436" y2="218" stroke-width="1.2" />
+                <text class="svg-foot" x="48" y="62" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10">100%</text>
+                <text class="svg-foot" x="48" y="142" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10">50%</text>
+                <text class="svg-foot" x="48" y="221" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10">0%</text>
+                <g class="svg-meta" font-family="Cascadia Mono, Consolas, monospace" font-size="10" text-anchor="middle">
+                  <text x="56" y="236">1×</text>
+                  <text x="132" y="236">2×</text>
+                  <text x="208" y="236">4×</text>
+                  <text x="284" y="236">8×</text>
+                  <text x="360" y="236">16×</text>
+                  <text x="436" y="236">32×</text>
+                </g>
+                <polyline points="56,64.6 132,64.6 208,64.6 284,64.6 360,64.6 436,64.6" fill="none" stroke="#2563eb" stroke-width="2.5" />
+                <polyline points="56,64.1 132,64.4 208,64.7 284,65.1 360,65.7 436,66.4" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3" />
+                <polyline points="56,64.7 132,65.0 208,66.0 284,69.0 360,115.2 436,202.2" fill="none" stroke="#e11d48" stroke-width="2.6" />
+                <circle cx="284" cy="69.0" r="3.2" fill="#e11d48" />
+                <circle cx="360" cy="115.2" r="3.5" fill="#e11d48" />
+                <circle cx="436" cy="202.2" r="4" fill="#e11d48" />
+                <circle cx="436" cy="64.6" r="3.6" fill="#2563eb" />
+                <text x="430" y="52" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.4" font-weight="600" fill="#2563eb">P99.9: 95.89% (MSE: 94.72%)</text>
+                <text x="424" y="196" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.8" font-weight="600" fill="#e11d48">Max: 9.89%</text>
+                <g class="svg-sub" font-family="Segoe UI, Inter, sans-serif" font-size="10.8">
+                  <line x1="56" y1="262" x2="74" y2="262" stroke="#2563eb" stroke-width="2.5" />
+                  <text x="80" y="266">99.9th Pct.</text>
+                  <line x1="176" y1="262" x2="194" y2="262" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="4 2" />
+                  <text x="200" y="266">MSE Grid</text>
+                  <line x1="286" y1="262" x2="304" y2="262" stroke="#e11d48" stroke-width="2.5" />
+                  <text x="310" y="266">Max (t &gt; 30M collapse)</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption data-i18n="fig1_cap">Outlier-induced step inflation &amp; collapse</figcaption>
+          </figure>
+
+          <div class="paper-body">
+            <div class="paper-heading">
+              <p class="paper-status" data-i18n="p1_status">Working Manuscript · 2026</p>
+              <h3 id="calib-title" data-i18n="p1_title">Calibration Sensitivity in Low-Bit Neural Network Quantization: Range Estimation, Sample Scaling, and Outlier Faults</h3>
+            </div>
+            <div class="paper-details">
+              <p class="paper-authors"><strong>Jinyang An</strong></p>
+              <p class="paper-summary" data-i18n="p1_summary">
+                A controlled empirical study across 870 deterministic evaluations (675 nested clean runs, 180 single-entry fault sweeps, and 15 full/weight-only baselines) paired with a distribution-free collapse bound. Shows why enlarging nested calibration sets can degrade W4A2 maximum calibration, and how a single 32× activation spike collapses W4A4 maximum accuracy to 9.89% while 99.9th-percentile and MSE estimators retain 95.89% and 94.72%.
+              </p>
+              <div class="paper-links">
+                <span class="tag-badge" data-i18n="p1_tag1">870 Controlled Runs</span>
+                <span class="tag-badge" data-i18n="p1_tag2">Activation Calibration</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <p class="placeholder-note" data-i18n="pub_placeholder">
+          Peer-reviewed conference and journal publications — coming soon.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="software-section section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title" data-i18n="sec_projects">Projects</h2>
+        <p data-i18n="sec_projects_sub">Open-source utilities &amp; future research code</p>
+      </div>
+
+      <article class="software-row">
+        <div>
+          <h3>
+            <a href="https://github.com/jarv1sX/gemini-auto-permit" target="_blank" rel="noopener">gemini-auto-permit</a>
+            <span class="sw-type" data-i18n="sw_type">Browser userscript utility</span>
+          </h3>
+          <p data-i18n="sw_desc">
+            Lightweight userscript for automated MCP and tool-permission confirmation in Gemini Web, featuring route-aware muting on settings pages, Shadow DOM / Trusted Types compatibility, and zero-dependency Node.js unit tests.
+          </p>
+        </div>
+        <div class="paper-links">
+          <span class="tag-badge">v1.1.1 · MITNC-1.0</span>
+          <a href="https://github.com/jarv1sX/gemini-auto-permit" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <p class="placeholder-note" data-i18n="proj_placeholder">
+        Research repositories and engineering projects — coming soon.
+      </p>
+    </section>
+
+    <!-- Updates + Education & Experience -->
+    <div class="activity-layout section" id="experience">
+      <section id="news" aria-labelledby="news-title">
+        <h2 id="news-title" data-i18n="sec_updates">Updates</h2>
+        <ol class="news-list">
+          <li>
+            <time datetime="2026-12">2026.12</time>
+            <p data-i18n-html="news_1">Open-sourced <a href="https://github.com/jarv1sX/gemini-auto-permit" target="_blank" rel="noopener">gemini-auto-permit</a> with automated Node.js verification tests.</p>
+          </li>
+          <li>
+            <time datetime="2026-11">2026.11</time>
+            <p data-i18n-html="news_2">Completed the controlled empirical study on low-bit activation calibration sensitivity and single-entry outlier faults (870 evaluations).</p>
+          </li>
+          <li>
+            <time datetime="2026-09">2026.09</time>
+            <p data-i18n-html="news_3">Started M.S. studies at the School of Artificial Intelligence, Anhui University.</p>
+          </li>
+        </ol>
+
+        <h2 class="sub-heading" data-i18n="sec_honors">Selected Honors</h2>
+        <ul class="honor-list">
+          <li data-i18n-html="honor_1"><strong>Quarterly Performance Excellent</strong> (Top 2 in team) · Li Auto Vehicle Control OS Team, 2022</li>
+          <li data-i18n-html="honor_2"><strong>National Finals Third Prize</strong> &amp; Hebei First Prize · Lanqiao Cup C/C++ Programming Competition, 2019</li>
+          <li data-i18n-html="honor_3"><strong>Second Prize</strong> · Hebei Collegiate Programming Contest (HBCPC), 2019</li>
+        </ul>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title" data-i18n="sec_edu">Education &amp; Experience</h2>
+        <div class="education-list">
+          <article>
+            <p class="education-date" data-i18n="edu_1_date">2026 — Present</p>
+            <h3 data-i18n="edu_1_title">M.S. in Artificial Intelligence</h3>
+            <p data-i18n-html="edu_1_desc">
+              Anhui University · School of Artificial Intelligence<br />
+              Research direction: Neural Network Quantization
+            </p>
+          </article>
+
+          <article>
+            <p class="education-date">2022 — 2023</p>
+            <h3 data-i18n="edu_2_title">Operating System Engineer</h3>
+            <p data-i18n-html="edu_2_desc">
+              Li Auto (理想汽车) · Vehicle Control OS Team<br />
+              Developed AUTOSAR Classic Platform COM stack on Infineon TC397 MCU under ISO 26262 requirements, along with Python DBC-to-C code generation tools.
+            </p>
+          </article>
+
+          <article>
+            <p class="education-date">2018 — 2022</p>
+            <h3 data-i18n="edu_3_title">B.Eng. in Software Engineering</h3>
+            <p data-i18n-html="edu_3_desc">
+              Hebei Normal University · School of Software<br />
+              Coursework and training in C/C++, Linux systems programming, data structures &amp; algorithms, and computer architecture.
+            </p>
+          </article>
+        </div>
+      </section>
     </div>
 
-    <hr>
+    <!-- Contact -->
+    <section class="contact-section section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="sec_contact">Contact</h2>
+      <div class="contact-layout">
+        <p data-i18n="contact_msg">
+          Feel free to reach out via email for academic discussions or collaboration.
+        </p>
+        <div class="contact-links">
+          <div class="email-row">
+            <a class="contact-email" href="mailto:xixihahaplayer@163.com">xixihahaplayer@163.com</a>
+            <button type="button" class="copy-btn" id="copy-email" data-email="xixihahaplayer@163.com" data-i18n="copy_email">Copy</button>
+          </div>
+          <a class="secondary-email" href="https://github.com/jarv1sX" target="_blank" rel="noopener">github.com/jarv1sX</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <div class="section">
-      <div class="section-label">Recent News</div>
-      <ul class="pub-list">
-        <li>
-          <span class="pub-meta">2026.09</span>
-          <span>Started graduate studies in Artificial Intelligence</span>
-        </li>
-        <li>
-          <span class="pub-meta">2026.03</span>
-          <span>Launched personal academic website</span>
-        </li>
-      </ul>
-    </div>
-
-    <hr>
-
-    <div class="section">
-      <div class="section-label">Selected Publications</div>
-      <p style="color:#686868">Publications will appear here as they become available.</p>
-    </div>
-
-    <hr>
-
-    <blockquote>
-      <p>Hi there! This is my website. I live on earth. I want to have a great dog, and I like football.</p>
-    </blockquote>
-
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <span class="footer-copy">@jarv1sX</span>
-  </div>
-</footer>
-
+  <footer class="shell footer-inner">
+    <p>© 2026 Jinyang An (安锦阳)</p>
+    <p class="footer-motif" aria-hidden="true"><i></i><i></i><i></i></p>
+    <a href="#top" data-i18n="back_top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

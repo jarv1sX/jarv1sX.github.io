@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>404 · Jinyang An (安锦阳)</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("site_theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="/index.html" aria-label="Jinyang An, back to homepage">
+        <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Jinyang An</span>
+        <span class="handle-pill">@jarv1sX</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell not-found">
+    <span class="not-found-code">404 · Not Found</span>
+    <h1>Page not found / 页面不存在</h1>
+    <p>The page you requested may have been moved or removed. Please return to the homepage.</p>
+    <div class="quick-links">
+      <a href="/index.html">Back to Homepage / 返回主页 →</a>
+    </div>
+  </main>
+
+  <footer class="shell footer-inner">
+    <p>© 2026 Jinyang An (安锦阳)</p>
+    <p class="footer-motif" aria-hidden="true"><i></i><i></i><i></i></p>
+  </footer>
+</body>
+</html>

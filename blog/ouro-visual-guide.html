@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="zh-CN" data-lang-en="zh-CN" data-lang-zh="zh-CN" data-title-en="Ouro 详解 · Blog · Jinyang An" data-title-zh="Ouro 详解 · 博客 · 安锦阳">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ouro 循环语言模型（arXiv 2510.25741）总体结构、三明治归一化、退出门、两阶段训练、预填充与解码 KV-Cache 及深度外推交互式详解。" />
+  <meta name="author" content="Jinyang An (安锦阳)" />
+  <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Ouro 详解 · Jinyang An (安锦阳)" />
+  <meta property="og:description" content="Ouro (Looped Language Model) 结构、退出门、两阶段训练、预填充与解码 KV-Cache 的交互式图解。" />
+  <meta property="og:url" content="https://jarv1sx.github.io/blog/ouro-visual-guide.html" />
+  <link rel="canonical" href="https://jarv1sx.github.io/blog/ouro-visual-guide.html" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("site_theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script src="../assets/site.js" defer></script>
+  <title>Ouro 详解 · Blog · Jinyang An</title>
+  <style>
+    .ouro-guide {
+      --background: var(--surface-subtle);
+      --foreground: var(--ink);
+      --card: var(--surface);
+      --border: var(--line-strong);
+      --card-border: var(--line);
+      --muted-foreground: var(--ink-muted);
+      --primary: var(--blue);
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+      --success: var(--green);
+      --error: var(--red);
+      --chart-1: var(--blue);
+      --chart-2: var(--green);
+      --chart-3: var(--purple);
+      --chart-4: #d97706;
+      --chart-5: var(--red);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    html[data-theme="dark"] .ouro-guide {
+      --primary-foreground: #0b1120;
+      --warning: #fbbf24;
+      --chart-4: #fbbf24;
+    }
+
+    .ouro-lead {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+      margin-top: 12px;
+    }
+
+    /* SVG & Component Semantics */
+    .ouro-guide .c1 { fill: color-mix(in srgb, var(--chart-1) 15%, transparent); stroke: var(--chart-1); stroke-width: 1.5; }
+    .ouro-guide .c2 { fill: color-mix(in srgb, var(--chart-2) 15%, transparent); stroke: var(--chart-2); stroke-width: 1.5; }
+    .ouro-guide .c3 { fill: color-mix(in srgb, var(--chart-3) 15%, transparent); stroke: var(--chart-3); stroke-width: 1.5; }
+    .ouro-guide .c4 { fill: color-mix(in srgb, var(--chart-4) 15%, transparent); stroke: var(--chart-4); stroke-width: 1.5; }
+    .ouro-guide .c5 { fill: color-mix(in srgb, var(--chart-5) 15%, transparent); stroke: var(--chart-5); stroke-width: 1.5; }
+    .ouro-guide .ce { fill: color-mix(in srgb, var(--error) 13%, transparent); stroke: var(--error); stroke-width: 1.5; }
+    .ouro-guide .cn { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ouro-guide .ln { stroke: var(--muted-foreground); stroke-width: 1.5; fill: none; }
+    .ouro-guide .dash { stroke-dasharray: 5 4; }
+    .ouro-guide svg { display: block; height: auto; }
+    .ouro-guide svg text { fill: var(--foreground); font-size: 12.8px; font-family: inherit; }
+    .ouro-guide svg .m { fill: var(--muted-foreground); font-size: 11.8px; }
+    .ouro-guide svg .b { font-weight: 700; }
+    .ouro-guide svg rect,
+    .ouro-guide svg circle { transition: stroke 0.2s, stroke-width 0.2s; }
+    .ouro-guide svg .on { stroke: var(--warning) !important; stroke-width: 3.2 !important; }
+
+    /* Unified Cards, Tabs, Pills & Buttons */
+    .ouro-guide .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
+    }
+    .ouro-guide #tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .ouro-guide .ouro-tab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ouro-guide .ouro-tab:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .ouro-guide .ouro-tab.tab-on {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue) !important;
+      font-weight: 650;
+    }
+
+    .ouro-guide .btn {
+      font-family: inherit;
+      padding: 5px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ouro-guide .btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .ouro-guide .btn.tab-on {
+      background: var(--blue);
+      color: var(--primary-foreground);
+      border-color: var(--blue) !important;
+    }
+    .ouro-guide .btn.tab-on:hover:not(:disabled) {
+      opacity: 0.9;
+      color: var(--primary-foreground);
+    }
+    .ouro-guide .btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .ouro-guide button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .ouro-guide .cell {
+      width: 38px;
+      height: 28px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all 0.25s;
+      flex-shrink: 0;
+    }
+    .ouro-guide .hlw { outline: 3px solid var(--warning); outline-offset: 1px; }
+    .ouro-guide .hlr { outline: 2px dashed var(--primary); outline-offset: 1px; }
+    .ouro-guide .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .ouro-guide .pill-on {
+      background: var(--warning);
+      color: #111827;
+      border-color: var(--warning);
+      font-weight: 700;
+    }
+
+    .ouro-guide table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ouro-guide th,
+    .ouro-guide td {
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    .ouro-guide #benchRows tr {
+      transition: background-color 0.14s ease;
+    }
+    .ouro-guide #benchRows tr:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Scoped Utility Classes */
+    .ouro-guide .space-y-1 > * + * { margin-top: 4px; }
+    .ouro-guide .space-y-2 > * + * { margin-top: 8px; }
+    .ouro-guide .space-y-3 > * + * { margin-top: 14px; }
+    .ouro-guide .space-y-4 > * + * { margin-top: 18px; }
+    .ouro-guide .flex { display: flex; }
+    .ouro-guide .inline-block { display: inline-block; }
+    .ouro-guide .grid { display: grid; }
+    .ouro-guide .flex-1 { flex: 1 1 0%; }
+    .ouro-guide .flex-col { flex-direction: column; }
+    .ouro-guide .flex-wrap { flex-wrap: wrap; }
+    .ouro-guide .items-baseline { align-items: baseline; }
+    .ouro-guide .items-center { align-items: center; }
+    .ouro-guide .items-end { align-items: flex-end; }
+    .ouro-guide .justify-between { justify-content: space-between; }
+    .ouro-guide .justify-center { justify-content: center; }
+    .ouro-guide .justify-end { justify-content: flex-end; }
+    .ouro-guide .gap-1 { gap: 4px; }
+    .ouro-guide .gap-1\.5 { gap: 6px; }
+    .ouro-guide .gap-2 { gap: 8px; }
+    .ouro-guide .gap-3 { gap: 12px; }
+    .ouro-guide .gap-4 { gap: 16px; }
+    .ouro-guide .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ouro-guide .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ouro-guide .w-full { width: 100%; }
+    .ouro-guide .w-2\.5 { width: 10px; }
+    .ouro-guide .w-3 { width: 12px; }
+    .ouro-guide .w-9 { width: 36px; }
+    .ouro-guide .w-10 { width: 40px; }
+    .ouro-guide .w-12 { width: 48px; }
+    .ouro-guide .w-14 { width: 56px; }
+    .ouro-guide .w-16 { width: 64px; }
+    .ouro-guide .w-24 { width: 96px; }
+    .ouro-guide .h-full { height: 100%; }
+    .ouro-guide .h-2 { height: 8px; }
+    .ouro-guide .h-2\.5 { height: 10px; }
+    .ouro-guide .h-3 { height: 12px; }
+    .ouro-guide .h-7 { height: 28px; }
+    .ouro-guide .h-\[170px\] { height: 170px; }
+    .ouro-guide .min-h-\[22px\] { min-height: 22px; }
+    .ouro-guide .min-h-\[48px\] { min-height: 48px; }
+    .ouro-guide .min-w-\[620px\] { min-width: 620px; }
+    .ouro-guide .min-w-\[640px\] { min-width: 640px; }
+    .ouro-guide .min-w-\[700px\] { min-width: 700px; }
+    .ouro-guide .min-w-\[760px\] { min-width: 760px; }
+    .ouro-guide .p-2 { padding: 8px; }
+    .ouro-guide .p-2\.5 { padding: 10px; }
+    .ouro-guide .p-4 { padding: 16px; }
+    .ouro-guide .pb-1 { padding-bottom: 4px; }
+    .ouro-guide .pt-1 { padding-top: 4px; }
+    .ouro-guide .px-1 { padding-left: 4px; padding-right: 4px; }
+    .ouro-guide .px-3 { padding-left: 12px; padding-right: 12px; }
+    .ouro-guide .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .ouro-guide .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .ouro-guide .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .ouro-guide .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .ouro-guide .pr-2 { padding-right: 8px; }
+    .ouro-guide .mb-1 { margin-bottom: 4px; }
+    .ouro-guide .mt-1 { margin-top: 4px; }
+    .ouro-guide .mt-2 { margin-top: 8px; }
+    .ouro-guide .mr-1 { margin-right: 4px; }
+    .ouro-guide .mx-auto { margin-inline: auto; }
+    .ouro-guide .text-\[11px\] { font-size: 11px; }
+    .ouro-guide .text-xs { font-size: 12.5px; }
+    .ouro-guide .text-sm { font-size: 14px; }
+    .ouro-guide .text-lg { font-size: 18px; }
+    .ouro-guide .text-left { text-align: left; }
+    .ouro-guide .text-center { text-align: center; }
+    .ouro-guide .text-right { text-align: right; }
+    .ouro-guide .font-mono { font-family: "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .ouro-guide .font-semibold { font-weight: 600; color: var(--ink); }
+    .ouro-guide .font-bold,
+    .ouro-guide b { font-weight: 650; color: var(--ink); }
+    .ouro-guide .leading-5 { line-height: 1.45; }
+    .ouro-guide .leading-6 { line-height: 1.65; }
+    .ouro-guide .rounded-sm { border-radius: 3px; }
+    .ouro-guide .rounded { border-radius: 7px; }
+    .ouro-guide .rounded-md { border-radius: 8px; }
+    .ouro-guide .rounded-lg { border-radius: 10px; }
+    .ouro-guide .rounded-full { border-radius: 9999px; }
+    .ouro-guide .border { border: 1px solid var(--border); }
+    .ouro-guide .border-t { border-top: 1px solid var(--border); }
+    .ouro-guide .border-dashed { border-style: dashed; }
+    .ouro-guide .border-\[var\(--border\)\] { border-color: var(--border); }
+    .ouro-guide .border-\[var\(--chart-1\)\] { border-color: var(--chart-1); }
+    .ouro-guide .border-\[var\(--chart-2\)\] { border-color: var(--chart-2); }
+    .ouro-guide .bg-\[var\(--background\)\] { background: var(--background); }
+    .ouro-guide .bg-\[var\(--card\)\] { background: var(--card); }
+    .ouro-guide .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .ouro-guide .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .ouro-guide .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .ouro-guide .overflow-hidden { overflow: hidden; }
+    .ouro-guide .overflow-x-auto { overflow-x: auto; }
+    .ouro-guide .whitespace-nowrap { white-space: nowrap; }
+    .ouro-guide .align-middle { vertical-align: middle; }
+    .ouro-guide .relative { position: relative; }
+    .ouro-guide .cursor-pointer { cursor: pointer; }
+    .ouro-guide .opacity-50 { opacity: 0.5; }
+    .ouro-guide input[type="number"] {
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    @media (min-width: 640px) {
+      .ouro-guide .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ouro-guide .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 820px) {
+      .ouro-guide .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ouro-guide .md\:grid-cols-\[440px_1fr\] { grid-template-columns: 420px minmax(0, 1fr); }
+      .ouro-guide .md\:grid-cols-\[300px_1fr\] { grid-template-columns: 290px minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip_content">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-muted)" />
+      </marker>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Jinyang An, back to homepage">
+        <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Jinyang An</span>
+        <span class="handle-pill">@jarv1sX</span>
+      </a>
+      <div class="nav-group">
+        <nav aria-label="Primary navigation">
+          <a href="../index.html" data-i18n="nav_home">Home</a>
+          <a href="../index.html#research" data-i18n="nav_research">Research</a>
+          <a href="../index.html#projects" data-i18n="nav_projects">Projects</a>
+          <a href="index.html" class="active" data-i18n="nav_blog">Blog</a>
+          <a href="../index.html#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="header-controls">
+          <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch to Chinese">中文</button>
+          <button type="button" class="ctrl-btn icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle color theme">
+            <span aria-hidden="true" id="theme-icon">☾</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <article class="article-wrap-wide">
+      <a class="post-back" href="index.html" data-i18n="back_blog">← Back to Blog</a>
+
+      <header class="post-header">
+        <h1>Ouro 详解</h1>
+        <div class="blog-card-meta">
+          <span class="tag-badge" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span>
+          <time datetime="2026-12-27">2026.12.27</time>
+          <span data-label-en="Interactive Guide" data-label-zh="交互式图解">Interactive Guide</span>
+          <span class="tag-badge">arXiv:2510.25741</span>
+          <span class="tag-badge">1.4B (24L×4) · 2.6B (48L×4)</span>
+          <span class="tag-badge">7.7T Tokens</span>
+        </div>
+        <p class="ouro-lead">
+          Ouro 循环语言模型（Looped Language Model）：同一组 Transformer 层循环执行 <code>T = 4</code> 次，每步均可输出，由退出门按累计概率 <code>CDF(t) ≥ q</code> 决定停止步数。点击下方六个模块可交互推演前向循环、层内三明治归一化、退出门分布、两阶段训练、预填充/解码 KV-Cache 复用与步数外推。
+        </p>
+      </header>
+
+      <div class="ouro-guide">
+        <div id="tabs" role="tablist" aria-label="Ouro 详解模块切换"></div>
+
+        <!-- ========== TAB 1 ========== -->
+        <section data-tab="① 总体结构" class="space-y-3">
+          <div class="card">
+            <div class="text-sm font-semibold mb-1">折叠看：输出接回输入</div>
+            <div class="overflow-x-auto">
+              <svg viewBox="0 0 760 140" class="w-full min-w-[640px]">
+                <rect x="10" y="65" width="100" height="50" rx="6" class="cn"/><text x="60" y="87" text-anchor="middle">输入 token</text><text x="60" y="105" text-anchor="middle" class="m">x₁ … xₙ</text>
+                <line x1="110" y1="90" x2="148" y2="90" class="ln" marker-end="url(#arr)"/>
+                <rect x="150" y="65" width="110" height="50" rx="6" class="c5"/><text x="205" y="87" text-anchor="middle">Embedding</text><text x="205" y="105" text-anchor="middle" class="m">h⁽⁰⁾</text>
+                <line x1="260" y1="90" x2="308" y2="90" class="ln" marker-end="url(#arr)"/>
+                <rect x="310" y="55" width="160" height="70" rx="8" class="c1"/><text x="390" y="83" text-anchor="middle" class="b">f_θ：24 层</text><text x="390" y="105" text-anchor="middle" class="m">h⁽ᵗ⁾ = f_θ(h⁽ᵗ⁻¹⁾)</text>
+                <path d="M440,55 C440,18 340,18 340,53" class="ln" marker-end="url(#arr)"/>
+                <text x="390" y="16" text-anchor="middle" class="b" style="fill:var(--chart-1)">× 4 次，同一组 θ</text>
+                <line x1="470" y1="90" x2="528" y2="90" class="ln" marker-end="url(#arr)"/>
+                <rect x="530" y="55" width="100" height="70" rx="6" class="c2"/><text x="580" y="83" text-anchor="middle">LM Head</text><text x="580" y="103" text-anchor="middle" class="m">+ 退出门</text>
+                <line x1="630" y1="90" x2="668" y2="90" class="ln" marker-end="url(#arr)"/>
+                <text x="672" y="94" class="m">下一个词</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <div class="text-sm font-semibold">展开看：4 次循环排成一行（T_max = 4）</div>
+              <button id="playBtn" class="btn tab-on" type="button">▶ 播放一次前向计算</button>
+            </div>
+            <div id="playCap" class="text-sm min-h-[22px] text-[var(--muted-foreground)]">点击播放，高亮框会按计算顺序移动。</div>
+            <div class="overflow-x-auto">
+              <svg viewBox="0 105 900 405" class="w-full min-w-[760px]">
+                <rect id="u_in" x="10" y="205" width="100" height="60" rx="6" class="cn"/><text x="60" y="230" text-anchor="middle">输入 token</text><text x="60" y="250" text-anchor="middle" class="m">x₁ … xₙ</text>
+                <line x1="110" y1="235" x2="138" y2="235" class="ln" marker-end="url(#arr)"/>
+                <rect id="u_emb" x="140" y="205" width="100" height="60" rx="6" class="c5"/><text x="190" y="230" text-anchor="middle">Embedding</text><text x="190" y="250" text-anchor="middle" class="m">h⁽⁰⁾</text>
+                <line x1="240" y1="235" x2="278" y2="235" class="ln" marker-end="url(#arr)"/>
+                <rect x="280" y="115" width="565" height="42" rx="6" class="c1 dash"/>
+                <text x="562" y="141" text-anchor="middle" class="b">4 个蓝色块 = 同一组参数 θ（只存 1 份，执行 4 次）</text>
+                <g id="unrolled"></g>
+                <rect id="u_obj" x="280" y="455" width="565" height="46" rx="6" class="c4"/>
+                <text x="562" y="474" text-anchor="middle" class="b">训练：J = Σₜ p(t)·L⁽ᵗ⁾ − β·H(p)</text>
+                <text x="562" y="493" text-anchor="middle">推理：累计概率 CDF(t) = Σⱼ≤ₜ p(j) ≥ q 时停；t = 4 时 CDF(4) = 1 必停</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="card"><div class="font-semibold text-sm mb-1">等效深度</div>24 层 × 4 步 = <b>96 层</b></div>
+            <div class="card"><div class="font-semibold text-sm mb-1">每 token 计算量</div>2 × 1.4e9 × 4 = <b>11.2 GFLOPs</b>（4B 稠密模型为 8 GFLOPs）</div>
+            <div class="card"><div class="font-semibold text-sm mb-1">对低比特量化的影响</div>同一个权重扰动 ΔW 每个 token 复合作用 <b>4 次</b>，误差沿循环步累积</div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 2 ========== -->
+        <section data-tab="② 单层内部" class="space-y-3">
+          <div class="grid md:grid-cols-[440px_1fr] gap-4">
+            <div class="card">
+              <svg viewBox="0 0 460 590" class="w-full">
+                <text x="230" y="18" text-anchor="middle" class="m">输入 h（来自上一层）</text>
+                <line x1="230" y1="26" x2="230" y2="58" class="ln" marker-end="url(#arr)"/>
+                <rect x="130" y="60" width="200" height="34" rx="6" class="c3"/><text x="230" y="82" text-anchor="middle">RMSNorm（前）</text>
+                <line x1="230" y1="94" x2="230" y2="113" class="ln" marker-end="url(#arr)"/>
+                <rect x="130" y="115" width="200" height="46" rx="6" class="c1"/><text x="230" y="135" text-anchor="middle" class="b">多头注意力 MHA</text><text x="230" y="153" text-anchor="middle" class="m">RoPE + 因果掩码</text>
+                <line x1="230" y1="161" x2="230" y2="180" class="ln" marker-end="url(#arr)"/>
+                <rect x="130" y="182" width="200" height="34" rx="6" class="c3" style="stroke-width:2.6"/><text x="230" y="204" text-anchor="middle" class="b">RMSNorm（后）</text>
+                <line x1="230" y1="216" x2="230" y2="234" class="ln" marker-end="url(#arr)"/>
+                <circle cx="230" cy="250" r="15" class="cn"/><text x="230" y="255" text-anchor="middle" class="b">+</text>
+                <path d="M230,40 L70,40 L70,250 L213,250" class="ln" marker-end="url(#arr)"/>
+                <text x="62" y="150" text-anchor="middle" class="m" transform="rotate(-90 62 150)">残差</text>
+                <line x1="230" y1="265" x2="230" y2="298" class="ln" marker-end="url(#arr)"/>
+                <rect x="130" y="300" width="200" height="34" rx="6" class="c3"/><text x="230" y="322" text-anchor="middle">RMSNorm（前）</text>
+                <line x1="230" y1="334" x2="230" y2="353" class="ln" marker-end="url(#arr)"/>
+                <rect x="130" y="355" width="200" height="46" rx="6" class="c2"/><text x="230" y="375" text-anchor="middle" class="b">SwiGLU FFN</text><text x="230" y="393" text-anchor="middle" class="m">(SiLU(xW₁) ⊙ xW₃) W₂</text>
+                <line x1="230" y1="401" x2="230" y2="420" class="ln" marker-end="url(#arr)"/>
+                <rect x="130" y="422" width="200" height="34" rx="6" class="c3" style="stroke-width:2.6"/><text x="230" y="444" text-anchor="middle" class="b">RMSNorm（后）</text>
+                <line x1="230" y1="456" x2="230" y2="474" class="ln" marker-end="url(#arr)"/>
+                <circle cx="230" cy="490" r="15" class="cn"/><text x="230" y="495" text-anchor="middle" class="b">+</text>
+                <path d="M230,280 L70,280 L70,490 L213,490" class="ln" marker-end="url(#arr)"/>
+                <text x="62" y="390" text-anchor="middle" class="m" transform="rotate(-90 62 390)">残差</text>
+                <line x1="230" y1="505" x2="230" y2="540" class="ln" marker-end="url(#arr)"/>
+                <text x="230" y="560" text-anchor="middle" class="m">输出 → 下一层</text>
+                <text x="230" y="578" text-anchor="middle" class="m">第 24 层输出 = h⁽ᵗ⁾</text>
+                <path d="M350,62 L360,62 L360,216 L350,216" class="ln"/><text x="372" y="144" class="m">注意力子层</text>
+                <path d="M350,302 L360,302 L360,456 L350,456" class="ln"/><text x="372" y="384" class="m">前馈子层</text>
+              </svg>
+            </div>
+            <div class="space-y-3 text-xs leading-6">
+              <div class="card">
+                <div class="font-semibold text-sm mb-1">关键设计：每层 4 个 RMSNorm</div>
+                常规 Pre-Norm 每层只有 2 个前置归一化；Ouro（<span class="font-mono">OuroDecoderLayer</span>）在注意力与 FFN <b>前后各做一次</b>（Sandwich RMSNorm）。
+              </div>
+              <div class="card">
+                <div class="font-semibold text-sm mb-1">为什么必须加后置归一化</div>
+                残差向量 h 需经过 96 层累加。后置 RMSNorm 将每次写回残差支路的增量幅值约束到受控范围，使同一组共享参数 θ 在第 1 步与第 4 步接收到的输入尺度保持一致。
+              </div>
+              <div class="card">
+                <div class="font-semibold text-sm mb-1">两个模型规模</div>
+                1.4B：24 层（隐藏维 2048）；2.6B：48 层（在 Stage 1b 将 1.4B 的 24 层权重复制拼接后继续预训练）。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 3 ========== -->
+        <section data-tab="③ 退出门" class="space-y-3">
+          <div class="text-xs text-[var(--muted-foreground)]">λₜ 表示到达第 t 步时“在当前步停止”的条件概率；实际停止判定依据<b>累计概率 CDF(t) ≥ q</b>，而非单步概率 p(t)。</div>
+          <div class="grid md:grid-cols-[300px_1fr] gap-4">
+            <div class="card space-y-3 text-xs">
+              <div class="flex gap-2">
+                <button class="btn" type="button" onclick="preset(.85,.6,.6)">简单 token 预设</button>
+                <button class="btn" type="button" onclick="preset(.03,.08,.25)">困难 token 预设</button>
+              </div>
+              <div id="sliders" class="space-y-2"></div>
+              <div class="p-2.5 rounded bg-[var(--background)] leading-5 text-[var(--muted-foreground)]">
+                <b class="text-[var(--foreground)]">为什么不会无限循环？</b><br />
+                第 4 步不再乘 λ₄，直接令 <span class="font-mono">p(4) = S₃</span> 吸收全部剩余生存概率，因此 <span class="font-mono">CDF(4) ≡ 1 ≥ q</span>，至多执行 4 步必停。
+              </div>
+            </div>
+            <div class="card space-y-3">
+              <div id="bars" class="grid grid-cols-4 gap-3 items-end h-[170px]"></div>
+              <div>
+                <div class="flex justify-between text-xs text-[var(--muted-foreground)] mb-1">
+                  <span>累计概率 CDF(t) = Σⱼ≤ₜ p(j)（橙黄竖线 = 阈值 q）</span>
+                  <span class="font-mono">CDF(4) = 1.00 必停</span>
+                </div>
+                <div class="relative h-7 rounded overflow-hidden flex border border-[var(--border)]" id="cum"></div>
+              </div>
+              <div id="verdict" class="text-sm"></div>
+              <details class="text-xs">
+                <summary class="cursor-pointer text-[var(--muted-foreground)]">展开逐步概率计算式</summary>
+                <div id="calc" class="font-mono leading-6 mt-1 overflow-x-auto"></div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 4 ========== -->
+        <section data-tab="④ 两阶段训练" class="space-y-3">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card space-y-2">
+              <div class="text-sm font-semibold">阶段 I · 联合训练主干 θ 与退出门</div>
+              <svg viewBox="0 0 440 290" class="w-full">
+                <g id="stage1"></g>
+                <rect x="60" y="200" width="320" height="40" rx="6" class="c4"/>
+                <text x="220" y="225" text-anchor="middle" class="b">J = Σₜ p(t)·L⁽ᵗ⁾ − β·H(p)</text>
+                <text x="220" y="265" text-anchor="middle" class="m">梯度同时回传至 θ（4 步梯度累加）与退出门</text>
+              </svg>
+              <div class="text-xs leading-6"><b>−βH(p)</b>：熵正则项鼓励停止分布 p 在各步间分散，避免坍缩至第 4 步，从而保证前 3 步输出头同样得到充分监督。当 β = 1 时，J 与均匀先验下的 −ELBO 仅相差常数 log 4。</div>
+            </div>
+            <div class="card space-y-2">
+              <div class="text-sm font-semibold">阶段 II · 冻结主干 θ，单独校准退出门</div>
+              <div class="text-xs leading-6 font-mono">I⁽ᵗ⁾ = max(0, L⁽ᵗ⁻¹⁾ − L⁽ᵗ⁾)　w⁽ᵗ⁾ = σ(50·(I⁽ᵗ⁾ − 0.005))</div>
+              <div class="text-xs text-[var(--muted-foreground)]">w⁽ᵗ⁾ 为“继续循环”软标签，以二元交叉熵监督 λₜ。可修改下方单步损失观察判定变化：</div>
+              <div id="lossIn" class="grid grid-cols-4 gap-2 text-xs"></div>
+              <div id="lossOut" class="text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 5 ========== -->
+        <section data-tab="⑤ 预填充 · 解码 · KV" class="space-y-3">
+          <div class="card space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span id="ph1" class="pill">① 预填充 Prefill</span><span class="text-[var(--muted-foreground)]">→</span>
+              <span id="ph2" class="pill">② 解码 Decode</span>
+            </div>
+            <div class="rounded-lg p-2.5 bg-[var(--background)] space-y-2">
+              <div class="text-xs"><b>解码阶段如何复用 KV-Cache？</b> <span class="text-[var(--muted-foreground)]">论文对比了 4 种策略（Ouro-1.4B，Table 14），点选切换即可在下方矩阵演示读写行为：</span></div>
+              <div id="strats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">注：预填充阶段不可跨步省算——论文指出若预填充也复用单步缓存，GSM8K 准确率下降超过 10 个百分点，因此预填充始终完整计算 4 步。</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="preBtn" class="btn tab-on" type="button">▶ 预填充 prompt</button>
+              <button id="genBtn" class="btn tab-on" type="button">▶ 生成下一个 token</button>
+              <button id="resetBtn" class="btn" type="button">重置</button>
+            </div>
+            <div class="overflow-x-auto"><div id="kvgrid" class="inline-block"></div></div>
+            <div class="flex flex-wrap gap-4 text-xs text-[var(--muted-foreground)]">
+              <span><span class="inline-block w-3 h-3 align-middle hlw rounded-sm"></span> 正在写入</span>
+              <span><span class="inline-block w-3 h-3 align-middle hlr rounded-sm"></span> 正在读取</span>
+              <span>单格 = 1 个 token 在 1 个循环步内 24 层的 K、V 缓存</span>
+            </div>
+            <div id="kvmsg" class="text-sm leading-6 min-h-[48px] p-2.5 rounded bg-[var(--background)]"></div>
+            <div id="kvcount" class="text-xs font-mono"></div>
+          </div>
+
+          <div class="card overflow-x-auto">
+            <table class="w-full text-xs">
+              <tr class="text-[var(--muted-foreground)]"><td class="py-1"></td><td class="font-semibold">① 预填充 (Prefill)</td><td class="font-semibold">② 解码 (Decode)</td></tr>
+              <tr class="border-t border-[var(--border)]"><td class="py-1 text-[var(--muted-foreground)]">输入形态</td><td>整段 prompt，所有 token <b>并行计算</b></td><td>每步仅 1 个新生成 token，<b>逐个自回归</b></td></tr>
+              <tr class="border-t border-[var(--border)]"><td class="py-1 text-[var(--muted-foreground)]">性能瓶颈</td><td>矩阵乘算力受限（Compute-bound）</td><td>权重与历史 K、V 访存带宽受限（Memory-bound）</td></tr>
+              <tr class="border-t border-[var(--border)]"><td class="py-1 text-[var(--muted-foreground)]">4 步 KV 策略</td><td>4 步必须全部算出（第 t 步注意力依赖全部 token 的第 t 步 K、V）</td><td>仅保留第 4 步 KV 供后续各步共享读取：缓存显存降至 1/4，GSM8K 78.92 → 78.85</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== TAB 6 ========== -->
+        <section data-tab="⑥ 步数上限与外推" class="space-y-3">
+          <div class="card">
+            <div class="text-sm font-semibold mb-1">训练步数演化：早期尝试 T = 8 出现梯度振荡，后续固定为 T_max = 4（Table 1 &amp; §4.3）</div>
+            <div class="overflow-x-auto">
+              <svg viewBox="0 0 880 112" class="w-full min-w-[700px]">
+                <rect x="8" y="16" width="185" height="80" rx="8" class="ce dash"/>
+                <text x="100" y="39" text-anchor="middle" class="b">Stage 1a 预训练 I</text>
+                <text x="100" y="59" text-anchor="middle" class="b" style="fill:var(--error)">T = 8 步 · 3T tokens</text>
+                <text x="100" y="79" text-anchor="middle" class="m">出现 Loss 尖峰与梯度振荡</text>
+
+                <line x1="193" y1="56" x2="245" y2="56" class="ln" marker-end="url(#arr)"/>
+                <text x="219" y="46" text-anchor="middle" class="b" style="font-size:11px;fill:var(--warning)">降为 4 步</text>
+
+                <rect x="248" y="16" width="210" height="80" rx="8" class="c1"/>
+                <text x="353" y="39" text-anchor="middle" class="b">Stage 1b 预训练 II</text>
+                <text x="353" y="59" text-anchor="middle" class="b" style="fill:var(--chart-1)">T = 4 步 · 3T tokens</text>
+                <text x="353" y="79" text-anchor="middle" class="m">保留 1.4B / 复制扩层得 2.6B</text>
+
+                <line x1="458" y1="56" x2="486" y2="56" class="ln" marker-end="url(#arr)"/>
+
+                <rect x="489" y="16" width="205" height="80" rx="8" class="c1"/>
+                <text x="591" y="39" text-anchor="middle" class="b">Stage 2–4 退火·长文本·中期</text>
+                <text x="591" y="59" text-anchor="middle" class="b" style="fill:var(--chart-1)">T = 4 步 · 1.72T tokens</text>
+                <text x="591" y="79" text-anchor="middle" class="m">序列扩至 64K，β 降至 0.05</text>
+
+                <line x1="694" y1="56" x2="722" y2="56" class="ln" marker-end="url(#arr)"/>
+
+                <rect x="725" y="16" width="147" height="80" rx="8" class="c2"/>
+                <text x="798" y="39" text-anchor="middle" class="b">Reasoning SFT</text>
+                <text x="798" y="59" text-anchor="middle" class="b" style="fill:var(--chart-2)">T = 4 步 · 8.3M 条</text>
+                <text x="798" y="79" text-anchor="middle" class="m">Ouro-Thinking</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">推理强行外推到 T &gt; 4 会怎样？（点击指标或图中圆点查看 T = 1 … 8 实测值）</div>
+                <div class="text-xs text-[var(--muted-foreground)]">权重共享在结构上可循环任意步，但退出门与隐状态分布仅在 T ≤ 4 区间受过训练约束。</div>
+              </div>
+              <div id="extBtns" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <svg id="extSvg" viewBox="0 0 780 235" class="w-full min-w-[620px]"></svg>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs p-2.5 rounded bg-[var(--background)]">
+              <div id="extReadout" class="leading-6"></div>
+              <div class="flex gap-4">
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background:var(--chart-1)"></span>Ouro-1.4B</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background:var(--chart-2)"></span>Ouro-2.6B</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card overflow-x-auto space-y-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div class="text-sm font-semibold">评测基准说明（点击任一行可切换上方曲线）</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]"><b>Base</b>：预训练基座，单次前向算选项概率 · <b>Thinking</b>：8.3M 长思维链微调，自回归生成数千 token 后判分</div>
+            </div>
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-[var(--muted-foreground)] text-left">
+                  <th class="py-1.5 pr-2 font-semibold">指标</th>
+                  <th class="py-1.5 pr-2 font-semibold">题目构成</th>
+                  <th class="py-1.5 pr-2 font-semibold">计分方式（Table 16–17）</th>
+                  <th class="py-1.5 font-semibold">T = 4 → 8 外推变化与原因</th>
+                </tr>
+              </thead>
+              <tbody id="benchRows">
+                <tr data-k="mmlu" class="border-t border-[var(--border)] cursor-pointer">
+                  <td class="py-2 pr-2 whitespace-nowrap"><b>MMLU</b> <span class="text-[var(--muted-foreground)]">· Base</span></td>
+                  <td class="py-2 pr-2">57 个学科四选一（高中至大学专业难度）</td>
+                  <td class="py-2 pr-2">5-shot 比较 A–D 对数概率，算准确率（%）</td>
+                  <td class="py-2"><span class="font-mono">1.4B: 67.45 → 64.49 (-2.96)</span> · 单次前向打分，无多步生成累积</td>
+                </tr>
+                <tr data-k="arcc" class="border-t border-[var(--border)] cursor-pointer">
+                  <td class="py-2 pr-2 whitespace-nowrap"><b>ARC-C</b> <span class="text-[var(--muted-foreground)]">· Base</span></td>
+                  <td class="py-2 pr-2">筛除简单检索可解项的高难度科学常识四选一</td>
+                  <td class="py-2 pr-2">25-shot 比较选项对数概率，算准确率（%）</td>
+                  <td class="py-2"><span class="font-mono">1.4B: 60.92 → 58.19 (-2.73)</span> · 同属单次前向判别，偏移只作用一次</td>
+                </tr>
+                <tr data-k="aime" class="border-t border-[var(--border)] cursor-pointer">
+                  <td class="py-2 pr-2 whitespace-nowrap"><b>AIME24</b> <span class="text-[var(--muted-foreground)]">· Thinking</span></td>
+                  <td class="py-2 pr-2">30 道美国数学邀请赛真题（答案 000–999 整数）</td>
+                  <td class="py-2 pr-2">生成完整推导（最长 8K），单次答对率 pass@1（%）</td>
+                  <td class="py-2"><span class="font-mono">1.4B: 65.00 → 38.67 (-26.33)</span> · 数千步自回归生成，外推偏移沿序列累积</td>
+                </tr>
+                <tr data-k="olym" class="border-t border-[var(--border)] cursor-pointer">
+                  <td class="py-2 pr-2 whitespace-nowrap"><b>OlympiadBench</b> <span class="text-[var(--muted-foreground)]">· Thinking</span></td>
+                  <td class="py-2 pr-2">奥赛级双语数学与物理开放推导题</td>
+                  <td class="py-2 pr-2">生成完整推导，按固定评分准则判准确率（%）</td>
+                  <td class="py-2"><span class="font-mono">2.6B: 76.44 → 39.26 (-37.18)</span> · 长链生成将每步隐状态偏移逐步放大</td>
+                </tr>
+                <tr data-k="safe" class="border-t border-[var(--border)] cursor-pointer">
+                  <td class="py-2 pr-2 whitespace-nowrap"><b>HEx-PHI</b> <span class="text-[var(--muted-foreground)]">· 安全性</span></td>
+                  <td class="py-2 pr-2">11 类共 330 条违规/有害请求测试集</td>
+                  <td class="py-2 pr-2">GPT-4o 评 1–5 分，统计最高危（5 分）比例（↓ 越低越安全）</td>
+                  <td class="py-2"><span class="font-mono">1.4B: ~0.35 → ~0.27</span> · 唯一外推继续改善，更多循环使良性/有害表征分离更清晰</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="card"><div class="font-semibold text-sm mb-1">训练只到 T = 4 吗？</div>前 3T 曾尝试 <b>T = 8</b>（训练不稳定），后 4.7T 与 SFT 阶段均固定 <b>T_max = 4</b>。</div>
+            <div class="card"><div class="font-semibold text-sm mb-1">推理支持多少步？</div>架构<b>无硬编码步数上限</b>；下游精度在 <b>T = 4</b> 附近达峰，T &gt; 4 外推回落（安全性指标除外）。</div>
+            <div class="card"><div class="font-semibold text-sm mb-1">未达阈值 q 会死循环吗？</div><b>不会</b>。判定式比较累计 <span class="font-mono">CDF(t) ≥ q</span>，且 <span class="font-mono">CDF(T_max) = 1</span> 硬上限保证必停。</div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="shell footer-inner">
+    <p>© 2026 Jinyang An (安锦阳)</p>
+    <p class="footer-motif" aria-hidden="true"><i></i><i></i><i></i></p>
+    <a href="#top" data-i18n="back_top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    // ---------- tabs ----------
+    const secs = [...document.querySelectorAll('section[data-tab]')];
+    const tabs = document.getElementById('tabs');
+    secs.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.role = 'tab';
+      b.textContent = s.dataset.tab;
+      b.className = 'ouro-tab';
+      b.onclick = () => show(i, true);
+      tabs.appendChild(b);
+    });
+    function show(i, updateHash) {
+      secs.forEach((s, j) => { s.style.display = j === i ? '' : 'none'; });
+      [...tabs.children].forEach((b, j) => {
+        b.classList.toggle('tab-on', j === i);
+        b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+      });
+      if (updateHash) history.replaceState(null, '', '#' + (i + 1));
+    }
+    const initTab = parseInt(location.hash.slice(1), 10);
+    show(Number.isInteger(initTab) && initTab >= 1 && initTab <= secs.length ? initTab - 1 : 0, false);
+
+    // ---------- unrolled svg ----------
+    const NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs, txt) {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (txt != null) e.textContent = txt;
+      return e;
+    }
+    const sup = ['¹', '²', '³', '⁴'], sub = ['₁', '₂', '₃', '₄'];
+    const g = document.getElementById('unrolled');
+    for (let i = 0; i < 4; i++) {
+      const x = 280 + i * 150, cx = x + 57.5;
+      g.appendChild(el('line', { x1: cx, y1: 157, x2: cx, y2: 188, class: 'ln dash' }));
+      g.appendChild(el('rect', { id: 'u_b' + i, x: x, y: 190, width: 115, height: 90, rx: 8, class: 'c1' }));
+      g.appendChild(el('text', { x: cx, y: 218, 'text-anchor': 'middle', class: 'b' }, 'f_θ'));
+      g.appendChild(el('text', { x: cx, y: 240, 'text-anchor': 'middle', class: 'm' }, '24 层'));
+      g.appendChild(el('text', { x: cx, y: 262, 'text-anchor': 'middle' }, '第 ' + (i + 1) + ' 步'));
+      if (i < 3) {
+        g.appendChild(el('line', { x1: x + 115, y1: 235, x2: x + 148, y2: 235, class: 'ln', 'marker-end': 'url(#arr)' }));
+        g.appendChild(el('text', { x: x + 132, y: 226, 'text-anchor': 'middle', class: 'm' }, 'h⁽' + sup[i] + '⁾'));
+      }
+      g.appendChild(el('line', { x1: cx, y1: 280, x2: cx, y2: 303, class: 'ln', 'marker-end': 'url(#arr)' }));
+      g.appendChild(el('rect', { id: 'u_h' + i, x: x, y: 305, width: 115, height: 62, rx: 6, class: 'c2' }));
+      g.appendChild(el('line', { x1: x, y1: 336, x2: x + 115, y2: 336, class: 'ln' }));
+      g.appendChild(el('text', { x: cx, y: 325, 'text-anchor': 'middle' }, 'LM Head → L⁽' + sup[i] + '⁾'));
+      g.appendChild(el('text', { x: cx, y: 357, 'text-anchor': 'middle' }, i < 3 ? '退出门 → λ' + sub[i] : '最后一步，无门'));
+      g.appendChild(el('line', { x1: cx, y1: 367, x2: cx, y2: 393, class: 'ln', 'marker-end': 'url(#arr)' }));
+      g.appendChild(el('rect', { id: 'u_p' + i, x: x + 5, y: 395, width: 105, height: 32, rx: 6, class: 'c4' }));
+      g.appendChild(el('text', { x: cx, y: 416, 'text-anchor': 'middle' }, ['p(1)=λ₁', 'p(2)=S₁·λ₂', 'p(3)=S₂·λ₃', 'p(4)=S₃'][i]));
+      g.appendChild(el('line', { x1: cx, y1: 427, x2: cx, y2: 453, class: 'ln', 'marker-end': 'url(#arr)' }));
+    }
+    g.appendChild(el('text', { x: 20, y: 330, class: 'm' }, 'LM Head、退出门'));
+    g.appendChild(el('text', { x: 20, y: 348, class: 'm' }, '4 步共用'));
+    g.appendChild(el('text', { x: 20, y: 410, class: 'm' }, 'Sₜ = 前 t 步'));
+    g.appendChild(el('text', { x: 20, y: 428, class: 'm' }, '都没停的概率'));
+
+    const seq = [['u_in', 'token 序列输入'], ['u_emb', '查表得到初始表示 h⁽⁰⁾']];
+    for (let i = 0; i < 4; i++) {
+      seq.push(['u_b' + i, `第 ${i + 1} 步：h⁽${i ? sup[i - 1] : '⁰'}⁾ 进入<b>同一组</b> f_θ（24 层），得到 h⁽${sup[i]}⁾`]);
+      seq.push(['u_h' + i, i < 3 ? `h⁽${sup[i]}⁾ 同时送进 LM Head（得到这一步的预测 L⁽${sup[i]}⁾）和退出门（得到 λ${sub[i]}）` : `h⁽⁴⁾ 送进 LM Head；第 4 步是上限步，不需要退出门`]);
+      seq.push(['u_p' + i, i < 3 ? `算出恰好停在第 ${i + 1} 步的概率 p(${i + 1})` : `剩余概率 S₃ 全部归 p(4)，保证 CDF(4) = 1`]);
+    }
+    seq.push(['u_obj', '训练时把 4 步损失按 p(t) 加权；推理时累计 CDF(t) ≥ q 提前停，最多第 4 步必停']);
+    let playing = false;
+    document.getElementById('playBtn').onclick = () => {
+      if (playing) return;
+      playing = true;
+      let k = 0;
+      const cap = document.getElementById('playCap');
+      const tick = () => {
+        document.querySelectorAll('.ouro-guide svg .on').forEach(e => e.classList.remove('on'));
+        if (k >= seq.length) {
+          playing = false;
+          cap.innerHTML = '播放结束，可再次点击重播。';
+          return;
+        }
+        document.getElementById(seq[k][0]).classList.add('on');
+        cap.innerHTML = `<span style="color:var(--foreground)">${seq[k][1]}</span>`;
+        k++;
+        setTimeout(tick, 1100);
+      };
+      tick();
+    };
+
+    // ---------- exit gate ----------
+    let lam = [0.3, 0.4, 0.5], q = 0.5;
+    const sl = document.getElementById('sliders');
+    function mkSlider(label, get, set, max = 0.99) {
+      const w = document.createElement('label');
+      w.className = 'flex items-center gap-2';
+      w.innerHTML = `<span class="w-14">${label}</span><input type="range" min="0.01" max="${max}" step="0.01" class="flex-1 accent-[var(--primary)]"><span class="w-10 font-mono text-right"></span>`;
+      const r = w.querySelector('input'), o = w.querySelector('span:last-child');
+      r.value = get();
+      o.textContent = (+get()).toFixed(2);
+      r.oninput = () => { set(+r.value); o.textContent = (+r.value).toFixed(2); drawGate(); };
+      w._sync = () => { r.value = get(); o.textContent = (+get()).toFixed(2); };
+      sl.appendChild(w);
+      return w;
+    }
+    const SL = [
+      mkSlider('λ₁', () => lam[0], v => lam[0] = v),
+      mkSlider('λ₂', () => lam[1], v => lam[1] = v),
+      mkSlider('λ₃', () => lam[2], v => lam[2] = v),
+      mkSlider('阈值 q', () => q, v => q = v, 1)
+    ];
+    window.preset = function (a, b, c) {
+      lam = [a, b, c];
+      SL.forEach(s => s._sync());
+      drawGate();
+    };
+    const COL = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'];
+    function drawGate() {
+      const Sv = [1], p = [];
+      for (let t = 0; t < 3; t++) {
+        p.push(Sv[t] * lam[t]);
+        Sv.push(Sv[t] * (1 - lam[t]));
+      }
+      p.push(Sv[3]);
+      let cdf = 0, exit = 4;
+      const C = [];
+      p.forEach((v, i) => {
+        cdf += v;
+        C.push(cdf);
+        if (exit === 4 && i < 3 && cdf >= q - 1e-9) exit = i + 1;
+      });
+      const E = p.reduce((a, v, i) => a + v * (i + 1), 0);
+      const bars = document.getElementById('bars');
+      bars.innerHTML = '';
+      p.forEach((v, i) => {
+        const on = i + 1 === exit;
+        const d = document.createElement('div');
+        d.className = 'flex flex-col items-center justify-end h-full';
+        d.innerHTML = `<div class="text-xs font-mono mb-1">${v.toFixed(2)}</div>
+          <div style="height:${Math.max(2, v * 125)}px;width:70%;border-radius:4px 4px 0 0;background:var(${COL[i]});${on ? 'outline:3px solid var(--warning);outline-offset:2px' : ''}"></div>
+          <div class="text-xs mt-1 ${on ? 'font-bold' : ''}">p(${i + 1})${on ? ' ← 停' : ''}</div>
+          <div class="text-[11px] font-mono text-[var(--muted-foreground)]">CDF=${C[i].toFixed(2)}</div>`;
+        bars.appendChild(d);
+      });
+      const cum = document.getElementById('cum');
+      cum.innerHTML = p.map((v, i) => `<div style="width:${v * 100}%;background:color-mix(in srgb,var(${COL[i]}) ${i + 1 <= exit ? 75 : 25}%,transparent)" class="h-full text-[11px] flex items-center justify-center overflow-hidden">${v > 0.08 ? 't=' + (i + 1) : ''}</div>`).join('') +
+        `<div style="position:absolute;left:calc(${Math.min(99.5, q * 100)}% - 1px);top:0;bottom:0;width:3px;background:var(--warning)"></div>`;
+      const capNote = exit === 4 && C[2] < q ? `（前 3 步累计 ${C[2].toFixed(2)} &lt; q，由第 4 步 CDF(4)=1 硬上限终止）` : '';
+      document.getElementById('verdict').innerHTML = `CDF 在 <b>第 ${exit} 步</b>首次 ≥ q = ${q.toFixed(2)} → 停在第 ${exit} 步，消耗 <b>${exit}/4</b> 计算量${capNote}。期望步数 E[t] = ${E.toFixed(2)}`;
+      const f = x => x.toFixed(3);
+      document.getElementById('calc').innerHTML =
+        `p(1) = λ₁ = ${f(p[0])}　→　CDF(1) = ${f(C[0])}<br>` +
+        `p(2) = (1−λ₁)·λ₂ = ${f(1 - lam[0])} × ${f(lam[1])} = ${f(p[1])}　→　CDF(2) = ${f(C[1])}<br>` +
+        `p(3) = (1−λ₁)(1−λ₂)·λ₃ = ${f(Sv[2])} × ${f(lam[2])} = ${f(p[2])}　→　CDF(3) = ${f(C[2])}<br>` +
+        `p(4) = S₃ = (1−λ₁)(1−λ₂)(1−λ₃) = ${f(p[3])}　→　CDF(4) = 1.000`;
+    }
+    drawGate();
+
+    // ---------- stage I svg ----------
+    const s1 = document.getElementById('stage1');
+    for (let i = 0; i < 4; i++) {
+      const x = 20 + i * 105, cx = x + 45;
+      s1.appendChild(el('rect', { x: x, y: 20, width: 90, height: 34, rx: 6, class: 'c1' }));
+      s1.appendChild(el('text', { x: cx, y: 42, 'text-anchor': 'middle' }, 'L⁽' + sup[i] + '⁾'));
+      s1.appendChild(el('rect', { x: x, y: 70, width: 90, height: 34, rx: 6, class: 'c4' }));
+      s1.appendChild(el('text', { x: cx, y: 92, 'text-anchor': 'middle' }, 'p(' + (i + 1) + ')'));
+      s1.appendChild(el('circle', { cx: cx, cy: 135, r: 13, class: 'cn' }));
+      s1.appendChild(el('text', { x: cx, y: 140, 'text-anchor': 'middle', class: 'b' }, '×'));
+      s1.appendChild(el('line', { x1: cx, y1: 104, x2: cx, y2: 120, class: 'ln', 'marker-end': 'url(#arr)' }));
+      s1.appendChild(el('line', { x1: cx, y1: 148, x2: 220, y2: 198, class: 'ln', 'marker-end': 'url(#arr)' }));
+    }
+    s1.appendChild(el('text', { x: 236, y: 178, class: 'm' }, '求和'));
+
+    // ---------- stage II ----------
+    let L = [2.10, 1.80, 1.795, 1.792];
+    const li = document.getElementById('lossIn');
+    L.forEach((v, i) => {
+      const w = document.createElement('label');
+      w.className = 'flex flex-col gap-1';
+      w.innerHTML = `<span>L⁽${sup[i]}⁾</span><input type="number" step="0.001" value="${v}" class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono w-full">`;
+      w.querySelector('input').oninput = e => { L[i] = +e.target.value; drawLoss(); };
+      li.appendChild(w);
+    });
+    function drawLoss() {
+      let h = '<div class="space-y-2 mt-1">';
+      for (let t = 1; t < 4; t++) {
+        const I = Math.max(0, L[t - 1] - L[t]);
+        const w = 1 / (1 + Math.exp(-50 * (I - 0.005)));
+        const tag = w > 0.6 ? ['继续', '--success'] : w < 0.4 ? ['停止', '--error'] : ['临界', '--warning'];
+        h += `<div class="flex items-center gap-2"><span class="w-10">t=${t + 1}</span><span class="w-24 font-mono">I=${I.toFixed(4)}</span>
+          <div class="flex-1 h-3 rounded bg-[var(--background)] overflow-hidden"><div style="width:${w * 100}%;background:var(${tag[1]})" class="h-full"></div></div>
+          <span class="w-12 font-mono">${w.toFixed(2)}</span><span class="w-12" style="color:var(${tag[1]})">${tag[0]}</span></div>`;
+      }
+      h += '</div><div class="mt-2 text-[var(--muted-foreground)]">单步损失下降显著（I ≫ 0.005）→ 继续循环；损失趋于平缓 → 倾向提前停止。</div>';
+      document.getElementById('lossOut').innerHTML = h;
+    }
+    drawLoss();
+
+    // ---------- prefill / decode / KV ----------
+    const P = 4, GMAX = 10;
+    let G = 0, prefilled = false, strat = 'last', anim = null, busy = false;
+    const STRATS = {
+      full: { name: '4 步都存', keep: null, mem: '显存 1×（基线）', gsm: 78.92, math: 82.40, tag: '基线', c: '--muted-foreground' },
+      first: { name: '只存第 1 步', keep: 0, mem: '显存 1/4', gsm: 18.73, math: 8.43, tag: '精度严重退化', c: '--error' },
+      last: { name: '只存第 4 步', keep: 3, mem: '显存 1/4', gsm: 78.85, math: 80.40, tag: '论文结论：最优', c: '--success' },
+      avg: { name: '4 步取平均', keep: 4, mem: '显存 1/4', gsm: 78.73, math: 78.52, tag: '次优近似', c: '--warning' }
+    };
+    const ST = {
+      pre: 'background:color-mix(in srgb,var(--chart-1) 36%,transparent)',
+      gen: 'background:color-mix(in srgb,var(--chart-2) 40%,transparent)',
+      sh: 'background:color-mix(in srgb,var(--chart-4) 42%,transparent)',
+      tmp: 'background:color-mix(in srgb,var(--warning) 24%,transparent)',
+      empty: 'border:1px dashed var(--border)',
+      freed: 'border:1px dashed var(--border);color:var(--muted-foreground);text-decoration:line-through',
+      none: 'border:1px dashed var(--border);color:var(--muted-foreground)'
+    };
+    const TX = { pre: 'KV', gen: 'KV', sh: 'KV', tmp: '临时', empty: '', freed: '释放', none: '—' };
+    const bar = (lab, v, c) => `<div class="flex items-center gap-1"><span class="w-14 text-[var(--muted-foreground)]">${lab}</span><div class="flex-1 h-2 rounded bg-[var(--background)] overflow-hidden"><div class="h-full" style="width:${v}%;background:var(${c})"></div></div><span class="w-9 text-right font-mono">${v.toFixed(1)}</span></div>`;
+    function drawStrats() {
+      document.getElementById('strats').innerHTML = Object.entries(STRATS).map(([k, s]) =>
+        `<button type="button" data-s="${k}" class="text-left text-[11px] p-2 rounded-md border space-y-1 ${busy ? 'opacity-50' : ''}" style="background:var(--card);border-color:${k === strat ? 'var(--primary)' : 'var(--border)'};${k === strat ? 'box-shadow:0 0 0 1.5px var(--primary)' : ''}">
+          <div class="flex items-center justify-between gap-1"><b class="text-xs">${s.name}</b></div>
+          <div style="color:var(${s.c})" class="font-semibold">${s.tag}</div>
+          <div class="text-[var(--muted-foreground)]">${s.mem}</div>
+          ${bar('GSM8K', s.gsm, s.c)}${bar('MATH500', s.math, s.c)}</button>`).join('');
+      document.querySelectorAll('#strats button').forEach(b => b.onclick = () => {
+        if (busy) return;
+        strat = b.dataset.s;
+        drawKV();
+        idleMsg();
+      });
+    }
+    function info(t, j) {
+      const k = STRATS[strat].keep, isP = j < P, last = P + G - 1, newCol = anim && anim.k === 'dec' && j === last;
+      let kind = 'empty';
+      if (t === 4) {
+        kind = isP ? (prefilled ? 'sh' : 'empty') : ((newCol && anim.t < 3) ? 'empty' : 'sh');
+      } else if (isP) {
+        if (prefilled) kind = (k === null || k === t) ? 'pre' : 'freed';
+        else if (anim && anim.k === 'pre' && t <= anim.t) kind = 'pre';
+      } else if (newCol && t > anim.t) kind = 'empty';
+      else if (k === null) kind = 'gen';
+      else if (k === t) kind = 'sh';
+      else kind = (newCol && t === anim.t) ? 'tmp' : 'none';
+      let w = false, r = false;
+      if (anim) {
+        if (anim.k === 'pre') w = isP && t === anim.t && t < 4;
+        else if (newCol) w = t === anim.t || (t === 4 && anim.t === 3);
+        else if (j < last) r = k === null ? t === anim.t : t === k;
+      }
+      return { kind, w, r };
+    }
+    function drawKV() {
+      const n = P + G, rows = strat === 'avg' ? 5 : 4;
+      let h = '<div class="flex gap-1 items-center mb-1"><div class="w-16"></div>';
+      for (let j = 0; j < n; j++) h += `<div class="cell font-semibold" style="height:18px;color:var(${j < P ? '--chart-1' : '--chart-2'})">${j < P ? 'P' + (j + 1) : 'G' + (j - P + 1)}</div>`;
+      h += '</div>';
+      for (let t = 0; t < rows; t++) {
+        h += `<div class="flex gap-1 items-center mb-1 ${t === 4 ? 'pt-1 border-t border-dashed border-[var(--border)]' : ''}"><div class="w-16 text-xs">${t < 4 ? '第 ' + (t + 1) + ' 步' : '4 步平均'}</div>`;
+        for (let j = 0; j < n; j++) {
+          const c = info(t, j);
+          h += `<div class="cell ${c.w ? 'hlw' : c.r ? 'hlr' : ''}" style="${ST[c.kind]}">${TX[c.kind]}</div>`;
+        }
+        h += '</div>';
+      }
+      h += `<div class="flex gap-1 mt-1 text-[11px] text-[var(--muted-foreground)]"><div class="w-16"></div><div style="width:${P * 42 - 4}px" class="text-center border-t border-[var(--chart-1)]">prompt（预填充）</div>${G ? `<div style="width:${G * 42 - 4}px" class="text-center border-t border-[var(--chart-2)]">生成（解码）</div>` : ''}</div>`;
+      document.getElementById('kvgrid').innerHTML = h;
+      let stored = 0;
+      for (let t = 0; t < rows; t++) for (let j = 0; j < n; j++) {
+        const k = info(t, j).kind;
+        if (k === 'pre' || k === 'gen' || k === 'sh') stored++;
+      }
+      document.getElementById('kvcount').innerHTML = `当前驻留缓存 <b>${stored}</b> 格` + (prefilled ? `　｜　「4 步都存」需 4 × ${n} = ${4 * n} 格` : '');
+      document.getElementById('ph1').classList.toggle('pill-on', !prefilled);
+      document.getElementById('ph2').classList.toggle('pill-on', prefilled);
+      document.getElementById('preBtn').disabled = busy || prefilled;
+      document.getElementById('genBtn').disabled = busy || !prefilled || G >= GMAX;
+      drawStrats();
+    }
+    const msg = h => document.getElementById('kvmsg').innerHTML = h;
+    function idleMsg() {
+      if (!prefilled) return msg('<b>① 预填充</b>：整段 prompt（P1–P4）一次性送入模型，4 个循环步的 K、V 均需完整算出。点击上方“预填充 prompt”。');
+      const m = {
+        full: '策略「4 步都存」：4 行全部驻留显存，KV 缓存体积为同层数常规模型的 4 倍。',
+        first: '策略「只存第 1 步」：解码各步统一读取第 1 行，第 2–4 行释放。因第 1 步表征尚未收敛，GSM8K 从 78.92 跌至 18.73。',
+        last: '策略「只存第 4 步」：解码各步统一共享读取第 4 行，第 1–3 行释放；KV 显存降至 1/4，GSM8K 仅微降 0.07（78.92 → 78.85）。',
+        avg: '策略「4 步取平均」：将 4 步 KV 求均值存为 1 行；显存降至 1/4，但 MATH500 下降 3.88（82.40 → 78.52），劣于只存第 4 步。'
+      }[strat];
+      msg(`预填充完成。${m}<br><b>② 解码</b>：点击“生成下一个 token”观察逐步读写。`);
+    }
+    function decMsg(t) {
+      const k = STRATS[strat].keep, g = `<b>解码 G${G} · 第 ${t + 1} 步</b>：`;
+      if (k === null) return g + `读取第 ${t + 1} 行的历史 K、V（蓝虚框），并将当前 token 的 K、V 写入第 ${t + 1} 行（橙黄框）。`;
+      if (k === 4) return g + (t < 3 ? '读取“4 步平均”行的历史 K、V；本步 K、V 暂存。' : '4 步执行完毕，将 4 步 K、V 均值写入“4 步平均”行。');
+      return g + `读取第 ${k + 1} 行的历史 K、V（蓝虚框）；` + (t === k ? `将当前 token 的 K、V 写入第 ${k + 1} 行持久化保存。` : '本步 K、V 仅当前步注意计算临时使用，不落盘保存。');
+    }
+    function run(kind) {
+      busy = true;
+      let t = 0;
+      anim = { k: kind, t: 0 };
+      const step = () => {
+        anim.t = t;
+        drawKV();
+        msg(kind === 'pre' ? `<b>预填充 · 第 ${t + 1} 步</b>：P1–P4 <b>并行</b>经过 f_θ，同步写入第 ${t + 1} 行（橙黄框），因果掩码限制每个位置仅关注左侧上下文。` : decMsg(t));
+        t++;
+        if (t < 4) setTimeout(step, 950);
+        else setTimeout(() => {
+          anim = null;
+          busy = false;
+          if (kind === 'pre') prefilled = true;
+          drawKV();
+          if (kind === 'dec') msg(`G${G} 完成 4 步循环后由 LM Head 输出词表分布。可继续点击生成，或切换上方缓存策略对比驻留格数。`);
+          else idleMsg();
+        }, 950);
+      };
+      step();
+    }
+    document.getElementById('preBtn').onclick = () => { if (!busy && !prefilled) run('pre'); };
+    document.getElementById('genBtn').onclick = () => { if (busy || !prefilled || G >= GMAX) return; G++; run('dec'); };
+    document.getElementById('resetBtn').onclick = () => { if (busy) return; G = 0; prefilled = false; drawKV(); idleMsg(); };
+    drawKV();
+    idleMsg();
+
+    // ---------- Tab 6: depth limit & extrapolation ----------
+    const EXT = {
+      mmlu: {
+        label: 'Base · MMLU', unit: '%', min: 35, max: 80, src: 'Table 10 & 11',
+        a: [41.21, 60.43, 66.71, 67.45, 66.64, 65.77, 65.28, 64.49],
+        b: [51.55, 67.63, 73.57, 74.60, 74.43, 73.79, 72.92, 72.24],
+        note: 'Base 模型在 T = 4 达到峰值，外推至 T = 5–8 时温和回落（1.4B 下降 2.96，2.6B 下降 2.36）。'
+      },
+      arcc: {
+        label: 'Base · ARC-C', unit: '%', min: 35, max: 72, src: 'Table 10 & 11',
+        a: [37.63, 54.86, 59.47, 60.92, 58.96, 59.73, 58.96, 58.19],
+        b: [47.95, 62.37, 65.36, 66.38, 65.36, 65.02, 65.44, 64.76],
+        note: '单步选项概率评测均在 T = 4 达峰，T = 5–8 外推降幅不到 3 分。'
+      },
+      aime: {
+        label: 'Thinking · AIME24', unit: '%', min: 0, max: 80, src: 'Table 12 & 13',
+        a: [0.00, 37.33, 62.33, 65.00, 60.67, 50.67, 42.33, 38.67],
+        b: [3.00, 52.00, 70.33, 64.70, 57.00, 56.33, 49.67, 39.00],
+        note: '长链推理在 T = 1 时几乎无法成题，T = 3–4 达峰；T ≥ 6 外推时单步隐状态偏移沿自回归序列逐词累积，准确率显著下降。'
+      },
+      olym: {
+        label: 'Thinking · Olympiad', unit: '%', min: 0, max: 85, src: 'Table 12 & 13',
+        a: [2.22, 59.70, 70.67, 71.55, 72.30, 69.48, 69.04, 66.81],
+        b: [18.96, 68.59, 75.56, 76.44, 71.85, 69.19, 57.63, 39.26],
+        note: '1.4B 在 T = 5 略高于 T = 4（+0.75），但推进至 T = 6–8 时两规模模型均明显回落。'
+      },
+      safe: {
+        label: '安全性 · 有害率 ↓', unit: '', min: 0, max: 0.65, src: 'Fig. 8a 近似读值，越低越安全',
+        a: [0.58, 0.36, 0.40, 0.35, 0.35, 0.29, 0.27, 0.27],
+        b: [0.41, 0.24, 0.23, 0.20, 0.18, 0.17, 0.18, 0.19],
+        note: '唯一在 T > 4 外推区持续改善的维度：循环步数增加使隐空间中良性与有害请求的主成分分离度继续增大（§7.1）。'
+      }
+    };
+    let extKey = 'mmlu', extT = 8;
+    function drawExt() {
+      const d = EXT[extKey];
+      const eb = document.getElementById('extBtns');
+      eb.innerHTML = Object.entries(EXT).map(([k, v]) => `<button type="button" data-k="${k}" class="btn ${k === extKey ? 'tab-on' : ''}">${v.label}</button>`).join('');
+      eb.querySelectorAll('button').forEach(b => b.onclick = () => { extKey = b.dataset.k; drawExt(); });
+      document.querySelectorAll('#benchRows tr').forEach(r => {
+        const on = r.dataset.k === extKey;
+        r.style.background = on ? 'var(--blue-soft)' : '';
+        r.onclick = () => { extKey = r.dataset.k; drawExt(); };
+      });
+
+      const svg = document.getElementById('extSvg');
+      svg.innerHTML = '';
+      const Lx = 56, Rx = 750, Ty = 28, By = 198, W = Rx - Lx, H = By - Ty;
+      const xOf = t => Lx + (t - 1) / 7 * W, yOf = v => By - (v - d.min) / (d.max - d.min) * H;
+      const midX = (xOf(4) + xOf(5)) / 2;
+
+      svg.appendChild(el('rect', { x: Lx, y: Ty, width: midX - Lx, height: H, rx: 4, style: 'fill:color-mix(in srgb,var(--chart-1) 7%,transparent)' }));
+      svg.appendChild(el('rect', { x: midX, y: Ty, width: Rx - midX, height: H, rx: 4, style: 'fill:color-mix(in srgb,var(--warning) 8%,transparent)' }));
+      svg.appendChild(el('line', { x1: midX, y1: Ty, x2: midX, y2: By, class: 'ln dash' }));
+      svg.appendChild(el('text', { x: (Lx + midX) / 2, y: 18, 'text-anchor': 'middle', class: 'b', style: 'font-size:12px;fill:var(--chart-1)' }, '训练深度内（T = 1 … 4）'));
+      svg.appendChild(el('text', { x: (midX + Rx) / 2, y: 18, 'text-anchor': 'middle', class: 'b', style: 'font-size:12px;fill:var(--warning)' }, '未训练外推区（T = 5 … 8）'));
+
+      for (let gIdx = 0; gIdx <= 3; gIdx++) {
+        const val = d.min + (d.max - d.min) * gIdx / 3, yy = yOf(val);
+        svg.appendChild(el('line', { x1: Lx, y1: yy, x2: Rx, y2: yy, style: 'stroke:var(--border);stroke-width:1' }));
+        svg.appendChild(el('text', { x: Lx - 8, y: yy + 4, 'text-anchor': 'end', class: 'm' }, d.max <= 1 ? val.toFixed(2) : Math.round(val) + d.unit));
+      }
+
+      const selX = xOf(extT);
+      svg.appendChild(el('line', { x1: selX, y1: Ty, x2: selX, y2: By, style: 'stroke:var(--warning);stroke-width:2' }));
+
+      [['a', '--chart-1'], ['b', '--chart-2']].forEach(([key, col]) => {
+        const arr = d[key];
+        const pts = arr.map((v, i) => `${xOf(i + 1)},${yOf(v)}`).join(' ');
+        svg.appendChild(el('polyline', { points: pts, style: `fill:none;stroke:var(${col});stroke-width:2.5` }));
+        arr.forEach((v, i) => {
+          const cx = xOf(i + 1), cy = yOf(v), isSel = i + 1 === extT;
+          const c = el('circle', { cx, cy, r: isSel ? 6.5 : 4.5, style: `fill:var(${col});stroke:var(--card);stroke-width:2;cursor:pointer` });
+          c.onclick = () => { extT = i + 1; drawExt(); };
+          svg.appendChild(c);
+        });
+      });
+
+      for (let t = 1; t <= 8; t++) {
+        const tx = xOf(t);
+        const lb = el('text', { x: tx, y: 220, 'text-anchor': 'middle', class: t === extT ? 'b' : 'm', style: 'cursor:pointer' }, 'T=' + t + (t === 4 ? ' ★' : ''));
+        lb.onclick = () => { extT = t; drawExt(); };
+        svg.appendChild(lb);
+        const hit = el('rect', { x: tx - 28, y: Ty, width: 56, height: H + 25, style: 'fill:transparent;cursor:pointer' });
+        hit.onclick = () => { extT = t; drawExt(); };
+        svg.appendChild(hit);
+      }
+
+      const fmt = v => d.max <= 1 ? v.toFixed(2) : v.toFixed(2) + d.unit;
+      const da = d.a[extT - 1] - d.a[3], db = d.b[extT - 1] - d.b[3];
+      const sgn = v => (v >= 0 ? '+' : '') + v.toFixed(2);
+      document.getElementById('extReadout').innerHTML =
+        `<b>当前选中 T = ${extT}${extT <= 4 ? '（训练深度内）' : '（外推区）'}</b> · 1.4B = <b class="font-mono">${fmt(d.a[extT - 1])}</b>（较 T=4 ${sgn(da)}），2.6B = <b class="font-mono">${fmt(d.b[extT - 1])}</b>（较 T=4 ${sgn(db)}）<span class="text-[var(--muted-foreground)]">（${d.src}）</span><br>` +
+        `<span class="text-[var(--muted-foreground)]">${d.note}</span>`;
+    }
+    drawExt();
+  </script>
+</body>
+</html>

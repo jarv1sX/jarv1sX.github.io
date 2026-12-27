@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "ouro-visual-guide",
+    "title": "Ouro 详解",
+    "date": "2026-12-27",
+    "category": "AI & ML",
+    "categoryZh": "人工智能",
+    "metaEn": "Interactive Guide",
+    "metaZh": "交互式图解",
+    "chars": 4800,
+    "excerpt": "Ouro 循环语言模型（Looped Language Model, arXiv:2510.25741）交互式图解：涵盖参数共享四步循环展开、层内三明治 RMSNorm、退出门累计概率 CDF 停止准则、两阶段训练目标、预填充与解码 KV-Cache 复用对比及 T > 4 深度外推实验分析。"
+  },
+  {
+    "slug": "dbs-xulun",
+    "title": "DBS（一：绪论）",
+    "date": "2026-03-14",
+    "category": "Database",
+    "categoryZh": "数据库",
+    "chars": 15400,
+    "excerpt": "数据库系统概述：四个基本概念（数据、数据库、DBMS、数据库系统）、数据管理技术三阶段演变、概念模型与层次/网状/关系三大数据模型，以及数据库系统三级模式与两级映像体系结构梳理。"
+  }
+]
