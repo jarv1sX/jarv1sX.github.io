@@ -426,6 +426,9 @@ function buildPostHtml({ slug, title, date, category, categoryZh, chars, excerpt
   <meta property="og:url" content="https://jarv1sx.github.io/blog/${escapeHtml(slug)}.html" />
   <link rel="canonical" href="https://jarv1sx.github.io/blog/${escapeHtml(slug)}.html" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" />
   <script>
     (() => {
       try {
@@ -449,7 +452,6 @@ ${katexHead}  <script src="../assets/site.js" defer></script>
       <a class="wordmark" href="../index.html" aria-label="Jinyang An, back to homepage">
         <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Jinyang An</span>
-        <span class="handle-pill">@jarv1sX</span>
       </a>
       <div class="nav-group">
         <nav aria-label="Primary navigation">
@@ -511,26 +513,35 @@ ${articleHtml}
 `;
 }
 
+function categoryDotClass(catKey) {
+  if (catKey.includes("quant") || catKey.includes("life")) return "red";
+  if (catKey.includes("data") || catKey.includes("sys")) return "purple";
+  if (catKey.includes("note")) return "green";
+  return "";
+}
+
 function rebuildBlogIndexAndSitemap(posts) {
   const sorted = savePosts(posts);
 
-  // Collect distinct categories
+  // Collect distinct categories & counts
   const catMap = new Map();
   for (const p of sorted) {
     const key = (p.category || "Notes").toLowerCase().replace(/[^a-z0-9]+/g, "-");
     if (!catMap.has(key)) {
       catMap.set(key, {
         en: p.category || "Notes",
-        zh: p.categoryZh || CATEGORY_PRESETS[p.category] || p.category || "笔记"
+        zh: p.categoryZh || CATEGORY_PRESETS[p.category] || p.category || "笔记",
+        count: 0
       });
     }
+    catMap.get(key).count++;
   }
 
   const filterButtons = [
-    `        <button type="button" class="filter-chip active" data-filter="all" data-i18n="cat_all">All</button>`,
+    `          <button type="button" class="filter-chip active" data-filter="all"><span data-i18n="cat_all">All</span><span class="chip-count">${sorted.length}</span></button>`,
     ...[...catMap.entries()].map(
-      ([key, label]) =>
-        `        <button type="button" class="filter-chip" data-filter="${escapeHtml(key)}" data-label-en="${escapeHtml(label.en)}" data-label-zh="${escapeHtml(label.zh)}">${escapeHtml(label.en)}</button>`
+      ([key, info]) =>
+        `          <button type="button" class="filter-chip" data-filter="${escapeHtml(key)}"><span data-label-en="${escapeHtml(info.en)}" data-label-zh="${escapeHtml(info.zh)}">${escapeHtml(info.en)}</span><span class="chip-count">${info.count}</span></button>`
     )
   ].join("\n");
 
@@ -540,24 +551,35 @@ function rebuildBlogIndexAndSitemap(posts) {
       : sorted
           .map((p) => {
             const catKey = (p.category || "Notes").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            const dotCls = categoryDotClass(catKey);
             const catEn = escapeHtml(p.category || "Notes");
             const catZh = escapeHtml(p.categoryZh || CATEGORY_PRESETS[p.category] || p.category || "笔记");
-            const charsEn = p.metaEn ? escapeHtml(p.metaEn) : `~${Number(p.chars || 0).toLocaleString("en-US")} chars`;
-            const charsZh = p.metaZh ? escapeHtml(p.metaZh) : `约 ${Number(p.chars || 0).toLocaleString("en-US")} 字`;
+            const kChars = p.chars >= 1000 ? `${(p.chars / 1000).toFixed(1)}k` : String(p.chars || 0);
+            const charsEn = p.metaEn ? escapeHtml(p.metaEn) : `${kChars} chars`;
+            const charsZh = p.metaZh ? escapeHtml(p.metaZh) : `约 ${kChars} 字`;
             const dotDate = formatDotDate(p.date);
+            const titleZh = escapeHtml(p.title);
+            const titleEn = escapeHtml(p.titleEn || p.title);
+            const excerptZh = escapeHtml(p.excerpt || "");
+            const excerptEn = escapeHtml(p.excerptEn || p.excerpt || "");
             return `        <article class="blog-card" data-cat="${escapeHtml(catKey)}">
-          <div class="blog-card-top">
-            <div class="blog-card-meta">
-              <span class="tag-badge" data-label-en="${catEn}" data-label-zh="${catZh}">${catEn}</span>
-              <span data-label-en="${charsEn}" data-label-zh="${charsZh}">${charsEn}</span>
+          <a class="blog-row-link" href="${escapeHtml(p.slug)}.html">
+            <div class="blog-rail-left">
+              <time class="blog-date" datetime="${escapeHtml(p.date)}">${escapeHtml(dotDate)}</time>
+              <span class="blog-cat-tag">
+                <i class="cat-dot${dotCls ? " " + dotCls : ""}" aria-hidden="true"></i>
+                <span data-label-en="${catEn}" data-label-zh="${catZh}">${catEn}</span>
+              </span>
             </div>
-            <time class="blog-card-meta" datetime="${escapeHtml(p.date)}">${escapeHtml(dotDate)}</time>
-          </div>
-          <h2><a href="${escapeHtml(p.slug)}.html">${escapeHtml(p.title)}</a></h2>
-          <p class="blog-card-excerpt">
-            ${escapeHtml(p.excerpt || "")}
-          </p>
-          <a class="blog-card-more" href="${escapeHtml(p.slug)}.html" data-i18n="read_more">Read post →</a>
+            <div class="blog-main">
+              <h2 data-label-en="${titleEn}" data-label-zh="${titleZh}">${titleEn}</h2>
+              <p class="blog-card-excerpt" data-label-en="${excerptEn}" data-label-zh="${excerptZh}">${excerptEn}</p>
+            </div>
+            <div class="blog-rail-right">
+              <span data-label-en="${charsEn}" data-label-zh="${charsZh}">${charsEn}</span>
+              <span class="blog-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
         </article>`;
           })
           .join("\n\n");
@@ -577,6 +599,9 @@ function rebuildBlogIndexAndSitemap(posts) {
   <meta property="og:url" content="https://jarv1sx.github.io/blog/" />
   <link rel="canonical" href="https://jarv1sx.github.io/blog/" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" />
   <script>
     (() => {
       try {
@@ -600,7 +625,6 @@ function rebuildBlogIndexAndSitemap(posts) {
       <a class="wordmark" href="../index.html" aria-label="Jinyang An, back to homepage">
         <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Jinyang An</span>
-        <span class="handle-pill">@jarv1sX</span>
       </a>
       <div class="nav-group">
         <nav aria-label="Primary navigation">
@@ -622,14 +646,18 @@ function rebuildBlogIndexAndSitemap(posts) {
 
   <main id="main" class="shell">
     <section class="page-hero" aria-labelledby="blog-heading">
-      <p class="eyebrow" data-i18n="blog_eyebrow">Notes &amp; Sharing</p>
-      <h1 id="blog-heading" data-i18n="blog_title">Blog</h1>
-      <p class="page-subtitle" data-i18n="blog_sub">
-        Study notes, technical reflections, and occasional thoughts.
-      </p>
+      <div class="blog-hero-bar">
+        <div>
+          <p class="eyebrow" data-i18n="blog_eyebrow">Notes &amp; Sharing</p>
+          <h1 id="blog-heading" data-i18n="blog_title">Blog</h1>
+          <p class="page-subtitle" data-i18n="blog_sub">
+            Study notes, technical reflections, and occasional thoughts.
+          </p>
+        </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter posts by category">
+        <div class="filter-bar" role="group" aria-label="Filter posts by category">
 ${filterButtons}
+        </div>
       </div>
     </section>
 
@@ -1291,6 +1319,7 @@ function startGuiServer(initialMdPath) {
     ".jpeg": "image/jpeg",
     ".gif": "image/gif",
     ".webp": "image/webp",
+    ".woff2": "font/woff2",
     ".json": "application/json; charset=utf-8"
   };
 

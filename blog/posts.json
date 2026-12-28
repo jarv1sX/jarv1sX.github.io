@@ -1,22 +1,26 @@
 [
   {
     "slug": "ouro-visual-guide",
-    "title": "Ouro 详解",
+    "title": "Ouro 详解：循环语言模型交互式图解",
+    "titleEn": "Ouro: Interactive Visual Guide to Looped Language Models",
     "date": "2026-12-28",
     "category": "AI & ML",
     "categoryZh": "人工智能",
-    "metaEn": "Interactive Guide",
+    "metaEn": "Interactive",
     "metaZh": "交互式图解",
     "chars": 16800,
-    "excerpt": "Ouro 循环语言模型（Looped Language Model, arXiv:2510.25741）源码级交互式图解：涵盖 1.4B/2.6B 张量维度流与 BPE/RoPE 旋转原理、单层双 RMSNorm/MHA-GQA/SwiGLU 交互拆解工作台、退出门早退流水线、两阶段训练、预填充/解码 KV-Cache 复用及 T > 4 外推基准对比。"
+    "excerpt": "基于源码级算子与张量维度流拆解 Ouro (arXiv:2510.25741)：涵盖 1.4B/2.6B 四步参数共享循环、RoPE 旋转与层内双 RMSNorm、MHA/GQA 与 SwiGLU 工作台、退出门早退流水线、KV-Cache 复用及 T > 4 深度外推实测。",
+    "excerptEn": "Source-level interactive breakdown of Ouro (arXiv:2510.25741): 4-step weight-shared looping, RoPE & dual RMSNorm topology, MHA/GQA & SwiGLU workbenches, CDF early-exit gate, decode KV-cache sharing, and T > 4 depth extrapolation."
   },
   {
     "slug": "dbs-xulun",
-    "title": "DBS（一：绪论）",
+    "title": "数据库系统（一）：绪论与体系结构",
+    "titleEn": "Database Systems (I): Foundations & Schema Architecture",
     "date": "2026-03-14",
     "category": "Database",
     "categoryZh": "数据库",
     "chars": 15400,
-    "excerpt": "数据库系统概述：四个基本概念（数据、数据库、DBMS、数据库系统）、数据管理技术三阶段演变、概念模型与层次/网状/关系三大数据模型，以及数据库系统三级模式与两级映像体系结构梳理。"
+    "excerpt": "梳理数据库系统四个核心概念（数据、DB、DBMS、DBS）、数据管理技术三阶段演进、概念模型与层次/网状/关系三大数据模型，以及三级模式与两级映像保障物理与逻辑独立性的机制。",
+    "excerptEn": "Core concepts of database systems (Data, DB, DBMS, DBS), evolution of data management, conceptual & relational data models, and how the three-schema architecture with two-level mappings guarantees physical and logical data independence."
   }
 ]

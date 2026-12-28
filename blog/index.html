@@ -13,6 +13,9 @@
   <meta property="og:url" content="https://jarv1sx.github.io/blog/" />
   <link rel="canonical" href="https://jarv1sx.github.io/blog/" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" />
   <script>
     (() => {
       try {
@@ -36,7 +39,6 @@
       <a class="wordmark" href="../index.html" aria-label="Jinyang An, back to homepage">
         <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Jinyang An</span>
-        <span class="handle-pill">@jarv1sX</span>
       </a>
       <div class="nav-group">
         <nav aria-label="Primary navigation">
@@ -58,49 +60,63 @@
 
   <main id="main" class="shell">
     <section class="page-hero" aria-labelledby="blog-heading">
-      <p class="eyebrow" data-i18n="blog_eyebrow">Notes &amp; Sharing</p>
-      <h1 id="blog-heading" data-i18n="blog_title">Blog</h1>
-      <p class="page-subtitle" data-i18n="blog_sub">
-        Study notes, technical reflections, and occasional thoughts.
-      </p>
+      <div class="blog-hero-bar">
+        <div>
+          <p class="eyebrow" data-i18n="blog_eyebrow">Notes &amp; Sharing</p>
+          <h1 id="blog-heading" data-i18n="blog_title">Blog</h1>
+          <p class="page-subtitle" data-i18n="blog_sub">
+            Study notes, technical reflections, and occasional thoughts.
+          </p>
+        </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter posts by category">
-        <button type="button" class="filter-chip active" data-filter="all" data-i18n="cat_all">All</button>
-        <button type="button" class="filter-chip" data-filter="ai-ml" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</button>
-        <button type="button" class="filter-chip" data-filter="database" data-label-en="Database" data-label-zh="数据库">Database</button>
+        <div class="filter-bar" role="group" aria-label="Filter posts by category">
+          <button type="button" class="filter-chip active" data-filter="all"><span data-i18n="cat_all">All</span><span class="chip-count">2</span></button>
+          <button type="button" class="filter-chip" data-filter="ai-ml"><span data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span><span class="chip-count">1</span></button>
+          <button type="button" class="filter-chip" data-filter="database"><span data-label-en="Database" data-label-zh="数据库">Database</span><span class="chip-count">1</span></button>
+        </div>
       </div>
     </section>
 
     <section class="blog-section" aria-label="Blog posts">
       <div class="blog-list">
         <article class="blog-card" data-cat="ai-ml">
-          <div class="blog-card-top">
-            <div class="blog-card-meta">
-              <span class="tag-badge" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span>
-              <span data-label-en="Interactive Guide" data-label-zh="交互式图解">Interactive Guide</span>
+          <a class="blog-row-link" href="ouro-visual-guide.html">
+            <div class="blog-rail-left">
+              <time class="blog-date" datetime="2026-12-28">2026.12.28</time>
+              <span class="blog-cat-tag">
+                <i class="cat-dot" aria-hidden="true"></i>
+                <span data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span>
+              </span>
             </div>
-            <time class="blog-card-meta" datetime="2026-12-28">2026.12.28</time>
-          </div>
-          <h2><a href="ouro-visual-guide.html">Ouro 详解</a></h2>
-          <p class="blog-card-excerpt">
-            Ouro 循环语言模型（Looped Language Model, arXiv:2510.25741）源码级交互式图解：涵盖 1.4B/2.6B 张量维度流与 BPE/RoPE 旋转原理、单层双 RMSNorm/MHA-GQA/SwiGLU 交互拆解工作台、退出门早退流水线、两阶段训练、预填充/解码 KV-Cache 复用及 T &gt; 4 外推基准对比。
-          </p>
-          <a class="blog-card-more" href="ouro-visual-guide.html" data-i18n="read_more">Read post →</a>
+            <div class="blog-main">
+              <h2 data-label-en="Ouro: Interactive Visual Guide to Looped Language Models" data-label-zh="Ouro 详解：循环语言模型交互式图解">Ouro: Interactive Visual Guide to Looped Language Models</h2>
+              <p class="blog-card-excerpt" data-label-en="Source-level interactive breakdown of Ouro (arXiv:2510.25741): 4-step weight-shared looping, RoPE &amp; dual RMSNorm topology, MHA/GQA &amp; SwiGLU workbenches, CDF early-exit gate, decode KV-cache sharing, and T &gt; 4 depth extrapolation." data-label-zh="基于源码级算子与张量维度流拆解 Ouro (arXiv:2510.25741)：涵盖 1.4B/2.6B 四步参数共享循环、RoPE 旋转与层内双 RMSNorm、MHA/GQA 与 SwiGLU 工作台、退出门早退流水线、KV-Cache 复用及 T &gt; 4 深度外推实测。">Source-level interactive breakdown of Ouro (arXiv:2510.25741): 4-step weight-shared looping, RoPE &amp; dual RMSNorm topology, MHA/GQA &amp; SwiGLU workbenches, CDF early-exit gate, decode KV-cache sharing, and T &gt; 4 depth extrapolation.</p>
+            </div>
+            <div class="blog-rail-right">
+              <span data-label-en="Interactive" data-label-zh="交互式图解">Interactive</span>
+              <span class="blog-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
         </article>
 
         <article class="blog-card" data-cat="database">
-          <div class="blog-card-top">
-            <div class="blog-card-meta">
-              <span class="tag-badge" data-label-en="Database" data-label-zh="数据库">Database</span>
-              <span data-label-en="~15,400 chars" data-label-zh="约 15,400 字">~15,400 chars</span>
+          <a class="blog-row-link" href="dbs-xulun.html">
+            <div class="blog-rail-left">
+              <time class="blog-date" datetime="2026-03-14">2026.03.14</time>
+              <span class="blog-cat-tag">
+                <i class="cat-dot purple" aria-hidden="true"></i>
+                <span data-label-en="Database" data-label-zh="数据库">Database</span>
+              </span>
             </div>
-            <time class="blog-card-meta" datetime="2026-03-14">2026.03.14</time>
-          </div>
-          <h2><a href="dbs-xulun.html">DBS（一：绪论）</a></h2>
-          <p class="blog-card-excerpt">
-            数据库系统概述：四个基本概念（数据、数据库、DBMS、数据库系统）、数据管理技术三阶段演变、概念模型与层次/网状/关系三大数据模型，以及数据库系统三级模式与两级映像体系结构梳理。
-          </p>
-          <a class="blog-card-more" href="dbs-xulun.html" data-i18n="read_more">Read post →</a>
+            <div class="blog-main">
+              <h2 data-label-en="Database Systems (I): Foundations &amp; Schema Architecture" data-label-zh="数据库系统（一）：绪论与体系结构">Database Systems (I): Foundations &amp; Schema Architecture</h2>
+              <p class="blog-card-excerpt" data-label-en="Core concepts of database systems (Data, DB, DBMS, DBS), evolution of data management, conceptual &amp; relational data models, and how the three-schema architecture with two-level mappings guarantees physical and logical data independence." data-label-zh="梳理数据库系统四个核心概念（数据、DB、DBMS、DBS）、数据管理技术三阶段演进、概念模型与层次/网状/关系三大数据模型，以及三级模式与两级映像保障物理与逻辑独立性的机制。">Core concepts of database systems (Data, DB, DBMS, DBS), evolution of data management, conceptual &amp; relational data models, and how the three-schema architecture with two-level mappings guarantees physical and logical data independence.</p>
+            </div>
+            <div class="blog-rail-right">
+              <span data-label-en="15.4k chars" data-label-zh="约 15.4k 字">15.4k chars</span>
+              <span class="blog-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
         </article>
       </div>
 

@@ -323,6 +323,9 @@ const finalHtml = `<!doctype html>
   <meta property="og:url" content="https://jarv1sx.github.io/blog/ouro-visual-guide.html" />
   <link rel="canonical" href="https://jarv1sx.github.io/blog/ouro-visual-guide.html" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" />
   <script>
     (() => {
       try {
@@ -473,7 +476,6 @@ ${mediaCss}
       <a class="wordmark" href="../index.html" aria-label="Jinyang An, back to homepage">
         <span class="identity-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Jinyang An</span>
-        <span class="handle-pill">@jarv1sX</span>
       </a>
       <div class="nav-group">
         <nav aria-label="Primary navigation">
