@@ -2,13 +2,13 @@
   {
     "slug": "ouro-visual-guide",
     "title": "Ouro 详解",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "category": "AI & ML",
     "categoryZh": "人工智能",
     "metaEn": "Interactive Guide",
     "metaZh": "交互式图解",
-    "chars": 4800,
-    "excerpt": "Ouro 循环语言模型（Looped Language Model, arXiv:2510.25741）交互式图解：涵盖参数共享四步循环展开、层内三明治 RMSNorm、退出门累计概率 CDF 停止准则、两阶段训练目标、预填充与解码 KV-Cache 复用对比及 T > 4 深度外推实验分析。"
+    "chars": 16800,
+    "excerpt": "Ouro 循环语言模型（Looped Language Model, arXiv:2510.25741）源码级交互式图解：涵盖 1.4B/2.6B 张量维度流与 BPE/RoPE 旋转原理、单层双 RMSNorm/MHA-GQA/SwiGLU 交互拆解工作台、退出门早退流水线、两阶段训练、预填充/解码 KV-Cache 复用及 T > 4 外推基准对比。"
   },
   {
     "slug": "dbs-xulun",
