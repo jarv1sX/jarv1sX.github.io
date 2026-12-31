@@ -49,10 +49,13 @@ const guideInnerHtml = rawBodyHtml.slice(tabsIdx, lastSecEnd + "</section>".leng
 const NON_TW_CUSTOM = new Set([
   "b", "btn", "c1", "c2", "c3", "c4", "c5", "card", "ce", "cell", "cn",
   "core-st", "dash", "emb-pick", "fbox", "fnode", "fsvg",
-  "hc-cell", "hc-pick", "hd-pick", "hlr", "hlw", "hr-pick",
+  "hc-cell", "hc-pick", "hd-pick", "hlr", "hlt", "hlw", "hr-pick",
   "ln", "m", "mp-pick", "oc-pick", "on", "or-pick",
   "pill", "pill-on", "qp-pick", "t2-st", "tab-on", "u_lcnt", "ut-pick"
 ]);
+for (const m of customAuthorCss.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)) {
+  NON_TW_CUSTOM.add(m[1]);
+}
 
 function collectUsedClasses(...sources) {
   const set = new Set();
@@ -98,6 +101,13 @@ const SPACING = {
   "24": "6rem",
   "32": "8rem"
 };
+
+function resolveSpacing(val) {
+  if (SPACING[val]) return SPACING[val];
+  if (/^\d+(\.\d+)?$/.test(val)) return `${Number(val) * 0.25}rem`;
+  if (/^\[(.+)\]$/.test(val)) return val.slice(1, -1);
+  return null;
+}
 
 function compileUtilityRule(token) {
   if (NON_TW_CUSTOM.has(token)) return null;
@@ -167,10 +177,20 @@ function compileUtilityRule(token) {
     "font-bold": "font-weight: 700",
     "font-mono": 'font-family: "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums',
     "tracking-tight": "letter-spacing: -0.025em",
+    "leading-none": "line-height: 1",
+    "leading-tight": "line-height: 1.25",
+    "leading-snug": "line-height: 1.375",
+    "leading-normal": "line-height: 1.5",
     "leading-5": "line-height: 1.25rem",
     "leading-6": "line-height: 1.5rem",
     "leading-7": "line-height: 1.75rem",
     "leading-relaxed": "line-height: 1.65",
+    "leading-loose": "line-height: 2",
+    "shrink-0": "flex-shrink: 0",
+    "italic": "font-style: italic",
+    "underline": "text-decoration-line: underline",
+    "line-through": "text-decoration-line: line-through",
+    "uppercase": "text-transform: uppercase",
     "rounded-sm": "border-radius: 0.125rem",
     "rounded": "border-radius: 0.375rem",
     "rounded-md": "border-radius: 0.425rem",
@@ -207,7 +227,7 @@ function compileUtilityRule(token) {
     customSel = `${sel} > * + *`;
     decl = `border-color: var(--border)`;
   } else if (core.startsWith("space-y-")) {
-    const sp = SPACING[core.slice(8)];
+    const sp = resolveSpacing(core.slice(8));
     if (sp) {
       customSel = `${sel} > * + *`;
       decl = `margin-top: ${sp}${imp}`;
@@ -220,14 +240,14 @@ function compileUtilityRule(token) {
     decl = `grid-template-columns: ${tpl}${imp}`;
   } else if (/^gap-(x-|y-)?(.+)$/.test(core)) {
     const [, axis, val] = core.match(/^gap-(x-|y-)?(.+)$/);
-    const sp = SPACING[val];
+    const sp = resolveSpacing(val);
     if (sp) {
       const prop = axis === "x-" ? "column-gap" : axis === "y-" ? "row-gap" : "gap";
       decl = `${prop}: ${sp}${imp}`;
     }
   } else if (/^(p|px|py|pt|pb|pl|pr|m|mt|mb|ml|mr)-(.+)$/.test(core)) {
     const [, dir, val] = core.match(/^(p|px|py|pt|pb|pl|pr|m|mt|mb|ml|mr)-(.+)$/);
-    const sp = SPACING[val];
+    const sp = resolveSpacing(val);
     if (sp) {
       const MAP = {
         p: ["padding"],
@@ -248,10 +268,9 @@ function compileUtilityRule(token) {
   } else if (/^(w|h)-(.+)$/.test(core)) {
     const [, wh, val] = core.match(/^(w|h)-(.+)$/);
     const prop = wh === "w" ? "width" : "height";
-    if (SPACING[val]) {
-      decl = `${prop}: ${SPACING[val]}${imp}`;
-    } else if (/^\[(.+)\]$/.test(val)) {
-      decl = `${prop}: ${val.slice(1, -1)}${imp}`;
+    const sp = resolveSpacing(val);
+    if (sp) {
+      decl = `${prop}: ${sp}${imp}`;
     }
   } else if (/^(min-w|max-w|min-h|max-h)-\[(.+)\]$/.test(core)) {
     const [, kind, val] = core.match(/^(min-w|max-w|min-h|max-h)-\[(.+)\]$/);
@@ -503,7 +522,7 @@ ${mediaCss}
         <h1>Ouro 详解</h1>
         <div class="blog-card-meta">
           <span class="tag-badge" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span>
-          <time datetime="2026-12-28">2026.12.28</time>
+          <time datetime="2026-12-31">2026.12.31</time>
           <span data-label-en="Interactive Guide" data-label-zh="交互式图解">Interactive Guide</span>
           <span class="tag-badge">arXiv:2510.25741</span>
           <span class="tag-badge">1.4B：24 层 × 4 步</span>

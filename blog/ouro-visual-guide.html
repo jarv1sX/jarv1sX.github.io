@@ -131,6 +131,7 @@
     .ouro-guide .btn:disabled {opacity:.35;cursor:not-allowed}
     .ouro-guide .cell {width:48px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .25s}
     .ouro-guide .hlw {outline:3px solid var(--warning);outline-offset:1px}
+    .ouro-guide .hlt {outline:2.5px dashed var(--warning);outline-offset:1px}
     .ouro-guide .hlr {outline:2px dashed var(--primary);outline-offset:1px}
     .ouro-guide .pill {padding:4px 13px;border-radius:999px;border:1px solid var(--border);font-size:13.5px;color:var(--muted-foreground)}
     .ouro-guide .pill-on {background:var(--warning);color:#111;border-color:var(--warning);font-weight:700}
@@ -175,7 +176,9 @@
     }
 
     /* Precompiled Scoped Utility Rules (100% coverage, 0 KB runtime JS) */
+    .ouro-guide .\!h-\[38px\] { height: 38px !important; }
     .ouro-guide .\!px-2\.5 { padding-left: 0.625rem !important; padding-right: 0.625rem !important; }
+    .ouro-guide .\!py-0\.5 { padding-top: 0.125rem !important; padding-bottom: 0.125rem !important; }
     .ouro-guide .\!py-1 { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
     .ouro-guide .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
     .ouro-guide .align-middle { vertical-align: middle; }
@@ -235,11 +238,13 @@
     .ouro-guide .justify-end { justify-content: flex-end; }
     .ouro-guide .leading-7 { line-height: 1.75rem; }
     .ouro-guide .leading-relaxed { line-height: 1.65; }
+    .ouro-guide .leading-tight { line-height: 1.25; }
     .ouro-guide .max-w-\[1000px\] { max-width: 1000px; }
-    .ouro-guide .max-w-\[1020px\] { max-width: 1020px; }
     .ouro-guide .max-w-\[1040px\] { max-width: 1040px; }
     .ouro-guide .max-w-\[1080px\] { max-width: 1080px; }
+    .ouro-guide .max-w-\[1100px\] { max-width: 1100px; }
     .ouro-guide .max-w-\[1120px\] { max-width: 1120px; }
+    .ouro-guide .max-w-\[1140px\] { max-width: 1140px; }
     .ouro-guide .max-w-\[500px\] { max-width: 500px; }
     .ouro-guide .max-w-\[980px\] { max-width: 980px; }
     .ouro-guide .mb-1 { margin-bottom: 0.25rem; }
@@ -252,15 +257,17 @@
     .ouro-guide .min-w-\[580px\] { min-width: 580px; }
     .ouro-guide .min-w-\[600px\] { min-width: 600px; }
     .ouro-guide .min-w-\[620px\] { min-width: 620px; }
-    .ouro-guide .min-w-\[640px\] { min-width: 640px; }
     .ouro-guide .min-w-\[700px\] { min-width: 700px; }
     .ouro-guide .min-w-\[720px\] { min-width: 720px; }
+    .ouro-guide .min-w-\[740px\] { min-width: 740px; }
     .ouro-guide .min-w-\[760px\] { min-width: 760px; }
     .ouro-guide .min-w-\[780px\] { min-width: 780px; }
     .ouro-guide .min-w-\[820px\] { min-width: 820px; }
+    .ouro-guide .min-w-\[840px\] { min-width: 840px; }
     .ouro-guide .ml-1 { margin-left: 0.25rem; }
     .ouro-guide .ml-auto { margin-left: auto; }
     .ouro-guide .mr-1 { margin-right: 0.25rem; }
+    .ouro-guide .mt-0\.5 { margin-top: 0.125rem; }
     .ouro-guide .mt-1 { margin-top: 0.25rem; }
     .ouro-guide .mt-1\.5 { margin-top: 0.375rem; }
     .ouro-guide .mt-2 { margin-top: 0.5rem; }
@@ -277,6 +284,7 @@
     .ouro-guide .pb-1 { padding-bottom: 0.25rem; }
     .ouro-guide .pb-2 { padding-bottom: 0.5rem; }
     .ouro-guide .pb-2\.5 { padding-bottom: 0.625rem; }
+    .ouro-guide .pl-2 { padding-left: 0.5rem; }
     .ouro-guide .pr-2 { padding-right: 0.5rem; }
     .ouro-guide .pr-3 { padding-right: 0.75rem; }
     .ouro-guide .pt-0\.5 { padding-top: 0.125rem; }
@@ -288,6 +296,7 @@
     .ouro-guide .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
     .ouro-guide .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
     .ouro-guide .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .ouro-guide .py-0\.2 { padding-top: 0.05rem; padding-bottom: 0.05rem; }
     .ouro-guide .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
     .ouro-guide .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .ouro-guide .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
@@ -307,6 +316,7 @@
     .ouro-guide .space-y-3\.5 > * + * { margin-top: 0.875rem; }
     .ouro-guide .space-y-4 > * + * { margin-top: 1rem; }
     .ouro-guide .text-\[11\.5px\] { font-size: 11.5px; }
+    .ouro-guide .text-\[11px\] { font-size: 11px; }
     .ouro-guide .text-\[12\.5px\] { font-size: 12.5px; }
     .ouro-guide .text-\[12px\] { font-size: 12px; }
     .ouro-guide .text-\[13\.5px\] { font-size: 13.5px; }
@@ -330,6 +340,7 @@
     .ouro-guide .w-2\.5 { width: 0.625rem; }
     .ouro-guide .w-3\.5 { width: 0.875rem; }
     .ouro-guide .w-32 { width: 8rem; }
+    .ouro-guide .w-\[210px\] { width: 210px; }
     .ouro-guide .w-full { width: 100%; }
     .ouro-guide .whitespace-nowrap { white-space: nowrap; }
 @media (min-width: 1024px) {
@@ -345,6 +356,7 @@
   .ouro-guide .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ouro-guide .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ouro-guide .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ouro-guide .sm\:grid-cols-\[1fr_1fr_auto\] { grid-template-columns: 1fr 1fr auto; }
   .ouro-guide .sm\:p-5 { padding: 1.25rem; }
 }
   </style>
@@ -392,7 +404,7 @@
         <h1>Ouro 详解</h1>
         <div class="blog-card-meta">
           <span class="tag-badge" data-label-en="AI &amp; ML" data-label-zh="人工智能">AI &amp; ML</span>
-          <time datetime="2026-12-28">2026.12.28</time>
+          <time datetime="2026-12-31">2026.12.31</time>
           <span data-label-en="Interactive Guide" data-label-zh="交互式图解">Interactive Guide</span>
           <span class="tag-badge">arXiv:2510.25741</span>
           <span class="tag-badge">1.4B：24 层 × 4 步</span>
@@ -411,7 +423,7 @@
   <section data-tab="① 总体结构" class="space-y-4">
     <div class="card space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-[16px] font-semibold">折叠看：输出接回输入 <span class="text-[14px] font-normal text-[var(--muted-foreground)]">· 点击图中模块或下方按钮，查看源码级精确子层、维度与参数</span></div>
+        <div class="text-[16px] font-semibold">双层循环总览：内层同词深度循环 (<math><mrow><mo>×</mo><mn>4</mn></mrow></math>) 与外层跨词自回归生成 <span class="text-[14px] font-normal text-[var(--muted-foreground)]">· 点击任意模块或回路查看内部机制</span></div>
         <div class="flex items-center gap-1.5 text-[13.5px]">
           <span class="text-[var(--muted-foreground)]">规格：</span>
           <button id="sc14" class="btn tab-on">Ouro-1.4B（24层）</button>
@@ -419,37 +431,53 @@
         </div>
       </div>
       <div class="overflow-x-auto">
-      <svg viewBox="0 0 760 140" class="w-full max-w-[1020px] mx-auto min-w-[640px]">
+      <svg viewBox="0 0 880 186" class="w-full max-w-[1100px] mx-auto min-w-[740px]">
         <g class="fnode" data-ins="in">
-          <rect id="fn_in" x="10" y="65" width="104" height="54" rx="6" class="cn"/>
-          <text x="62" y="86" text-anchor="middle" class="b">输入 &amp; RoPE</text>
-          <foreignObject x="12" y="92" width="100" height="22"><div class="fsvg text-[13px]" style="color:var(--muted-foreground)"><math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></math></div></foreignObject>
+          <rect id="fn_in" x="12" y="58" width="112" height="58" rx="6" class="cn"/>
+          <text x="68" y="80" text-anchor="middle" class="b">输入 &amp; RoPE</text>
+          <foreignObject x="14" y="87" width="108" height="22"><div class="fsvg text-[12.5px]" style="color:var(--muted-foreground)"><span class="font-mono">id</span>,&nbsp;<span class="font-mono">pos</span>&nbsp;<math><mi>m</mi></math></div></foreignObject>
         </g>
-        <line x1="114" y1="92" x2="148" y2="92" class="ln" marker-end="url(#arr)"/>
+        <line x1="124" y1="87" x2="152" y2="87" class="ln" marker-end="url(#arr)"/>
         <g class="fnode" data-ins="emb">
-          <rect id="fn_emb" x="150" y="65" width="114" height="54" rx="6" class="c5"/>
-          <text x="207" y="86" text-anchor="middle" class="b">Embedding</text>
-          <foreignObject x="152" y="92" width="110" height="22"><div class="fsvg text-[13px]" style="color:var(--muted-foreground)">初始向量&nbsp;<math><msup><mi>h</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></msup></math></div></foreignObject>
+          <rect id="fn_emb" x="154" y="58" width="116" height="58" rx="6" class="c5"/>
+          <text x="212" y="80" text-anchor="middle" class="b">Embedding</text>
+          <foreignObject x="156" y="87" width="112" height="22"><div class="fsvg text-[12.5px]" style="color:var(--muted-foreground)">查表得初态&nbsp;<math><msubsup><mi>h</mi><mi>m</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup></math></div></foreignObject>
         </g>
-        <line x1="264" y1="92" x2="306" y2="92" class="ln" marker-end="url(#arr)"/>
+        <line x1="270" y1="87" x2="300" y2="87" class="ln" marker-end="url(#arr)"/>
         <g class="fnode" data-ins="core">
-          <rect id="fn_core" x="308" y="55" width="174" height="74" rx="8" class="c1"/>
-          <foreignObject x="310" y="64" width="170" height="26"><div class="fsvg font-bold text-[14px]"><math><msub><mi>f</mi><mi>θ</mi></msub></math>：<span id="fn_core_lbl">24 层 + 1 个 norm</span></div></foreignObject>
-          <foreignObject x="310" y="92" width="170" height="26"><div class="fsvg text-[13px]" style="color:var(--muted-foreground)"><math><mrow><msup><mi>h</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></msup><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msup><mi>h</mi><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msup><mo stretchy="false">)</mo></mrow></math></div></foreignObject>
+          <rect id="fn_core" x="302" y="48" width="178" height="76" rx="8" class="c1"/>
+          <foreignObject x="304" y="57" width="174" height="26"><div class="fsvg font-bold text-[14px]"><math><msub><mi>f</mi><mi>θ</mi></msub></math>：<span id="fn_core_lbl">24 层 + 1 个 norm</span></div></foreignObject>
+          <foreignObject x="304" y="86" width="174" height="26"><div class="fsvg text-[13px]" style="color:var(--muted-foreground)"><math><mrow><msubsup><mi>h</mi><mi>m</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msubsup><mi>h</mi><mi>m</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></math></div></foreignObject>
         </g>
         <g class="fnode" data-ins="loop">
-          <rect id="fn_loop" x="322" y="2" width="146" height="24" rx="5" style="fill:transparent;stroke:transparent"/>
-          <path d="M446,55 C446,18 342,18 342,53" class="ln" marker-end="url(#arr)"/>
-          <foreignObject x="322" y="1" width="146" height="22"><div class="fsvg font-bold text-[13.5px]" style="color:var(--chart-1)"><math><mrow><mo>×</mo><mn>4</mn></mrow></math>&nbsp;次，同一组&nbsp;<math><mi>θ</mi></math></div></foreignObject>
+          <rect id="fn_loop" x="292" y="2" width="198" height="24" rx="5" style="fill:transparent;stroke:transparent"/>
+          <path d="M442,48 C442,16 340,16 340,46" class="ln" style="stroke:var(--chart-1);stroke-width:1.8" marker-end="url(#arr)"/>
+          <foreignObject x="280" y="1" width="222" height="22"><div class="fsvg font-bold text-[12.5px]" style="color:var(--chart-1)">内层深度循环&nbsp;<math><mrow><mo>×</mo><mn>4</mn></mrow></math>（同位置，不回 Embedding）</div></foreignObject>
         </g>
-        <line x1="482" y1="92" x2="528" y2="92" class="ln" marker-end="url(#arr)"/>
+        <line x1="480" y1="87" x2="510" y2="87" class="ln" marker-end="url(#arr)"/>
         <g class="fnode" data-ins="head">
-          <rect id="fn_head" x="530" y="55" width="108" height="74" rx="6" class="c2"/>
-          <text x="584" y="82" text-anchor="middle" class="b">LM Head</text>
-          <foreignObject x="532" y="90" width="104" height="24"><div class="fsvg text-[13px]" style="color:var(--muted-foreground)">+ 退出门&nbsp;<math><msub><mi>λ</mi><mi>t</mi></msub></math></div></foreignObject>
+          <rect id="fn_head" x="512" y="48" width="122" height="76" rx="6" class="c2"/>
+          <text x="573" y="73" text-anchor="middle" class="b">LM Head</text>
+          <foreignObject x="514" y="80" width="118" height="22"><div class="fsvg text-[12.5px]" style="color:var(--muted-foreground)">+ 退出门&nbsp;<math><msub><mi>λ</mi><mi>t</mi></msub></math></div></foreignObject>
+          <text x="573" y="114" text-anchor="middle" class="m font-mono" style="font-size:11.5px">logits (49,152)</text>
         </g>
-        <line x1="638" y1="92" x2="670" y2="92" class="ln" marker-end="url(#arr)"/>
-        <text x="674" y="96" class="m">下一个词</text>
+        <line x1="634" y1="87" x2="664" y2="87" class="ln" marker-end="url(#arr)"/>
+        <g class="fnode" data-ins="samp">
+          <rect id="fn_samp" x="666" y="48" width="142" height="76" rx="6" class="c4"/>
+          <text x="737" y="72" text-anchor="middle" class="b">采样 &amp; 词表解码</text>
+          <text x="737" y="93" text-anchor="middle" class="m font-mono" style="font-size:11.5px">Greedy / Top-p</text>
+          <text x="737" y="112" text-anchor="middle" class="b font-mono" style="font-size:11.5px;fill:var(--chart-4)">选出 next_id</text>
+        </g>
+        <line x1="808" y1="87" x2="834" y2="87" class="ln" marker-end="url(#arr)"/>
+        <text x="838" y="83" class="b" style="font-size:12.5px;fill:var(--chart-2)">文本</text>
+        <text x="838" y="100" class="m font-mono" style="font-size:11px">/ EOS停</text>
+
+        <!-- Outer Autoregressive Loop back to Input & Embedding -->
+        <g class="fnode" data-ins="samp">
+          <path d="M737,124 L737,160 L68,160 L68,118" class="ln dash" style="stroke:var(--chart-2);stroke-width:1.9" marker-end="url(#arr)"/>
+          <rect x="108" y="147" width="590" height="24" rx="5" style="fill:var(--card);stroke:var(--chart-2);stroke-width:1.1"/>
+          <text x="403" y="163" text-anchor="middle" class="b" style="font-size:12px;fill:var(--chart-2)">外层自回归循环 (Decode)：仅把刚选出的 1 个整数 next_id (seq=1, pos=m+1) 送回最前端输入 &amp; Embedding</text>
+        </g>
       </svg>
       </div>
       <div class="pt-3 border-t border-[var(--border)] space-y-3">
@@ -598,36 +626,96 @@
 
   <!-- ========== TAB 5 ========== -->
   <section data-tab="⑤ 预填充 · 解码 · KV" class="space-y-4">
+    <!-- New Prefill -> Decode Continuous Handoff Diagram -->
+    <div class="card space-y-2.5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="text-[16px] font-semibold">预填充（Prefill）与解码（Decode）如何无缝接力？—— Prefill 当场产出第 1 个新词 <span class="font-mono">G1</span>，并以 <span class="font-mono">G1</span> 启动 Decode</div>
+        <span class="text-[13px] text-[var(--muted-foreground)]">两阶段不是独立任务，而是同一条自回归链的「第 0 棒（并行吃进已知前缀产首词）」与「后续接力棒（每次喂回刚产出的 1 个新词）」</span>
+      </div>
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 1020 168" class="w-full max-w-[1140px] mx-auto min-w-[840px]">
+          <!-- Box 1: Prefill -->
+          <rect x="8" y="14" width="328" height="140" rx="8" class="c1"/>
+          <text x="172" y="37" text-anchor="middle" class="b" style="font-size:14px">① 预填充 Prefill（第 0 轮 · 并行仅跑 1 次）</text>
+          <text x="172" y="59" text-anchor="middle" class="font-mono b" style="font-size:12px;fill:var(--chart-1)">输入: 已知 Prompt [P1, P2, P3, P4] (seq=4)</text>
+          <text x="172" y="81" text-anchor="middle" class="m" style="font-size:12px">4 个词并行走完 Embedding → 4 步循环主干</text>
+          <line x1="24" y1="93" x2="320" y2="93" class="ln dash"/>
+          <text x="172" y="113" text-anchor="middle" class="b" style="font-size:12px;fill:var(--warning)">★ 产出 1：末尾 P4 隐状态过 LM Head → 首个新词 G1</text>
+          <text x="172" y="135" text-anchor="middle" class="b" style="font-size:12px;fill:var(--chart-1)">★ 产出 2：存下 P1..P4 的第 4 步持久 KV Cache</text>
+
+          <!-- Two Handoff Bridges -->
+          <path d="M336,56 L516,56" style="stroke:var(--warning);stroke-width:2.4;fill:none" marker-end="url(#arr)"/>
+          <rect x="348" y="24" width="156" height="24" rx="5" style="fill:var(--card);stroke:var(--warning);stroke-width:1.3"/>
+          <text x="426" y="40" text-anchor="middle" class="b font-mono" style="font-size:11.5px;fill:var(--warning)">桥梁①: G1 作下轮输入</text>
+
+          <path d="M336,126 L516,126" class="ln dash" style="stroke:var(--chart-1);stroke-width:2" marker-end="url(#arr)"/>
+          <rect x="348" y="96" width="156" height="24" rx="5" style="fill:var(--card);stroke:var(--chart-1);stroke-width:1.2"/>
+          <text x="426" y="112" text-anchor="middle" class="b font-mono" style="font-size:11.5px;fill:var(--chart-1)">桥梁②: P1..P4 缓存只读</text>
+
+          <!-- Box 2: Decode Round 1 -->
+          <rect x="518" y="14" width="292" height="140" rx="8" class="c2"/>
+          <text x="664" y="37" text-anchor="middle" class="b" style="font-size:14px">② 解码 Decode 第 1 轮（单步接力）</text>
+          <text x="664" y="59" text-anchor="middle" class="font-mono b" style="font-size:12px;fill:var(--warning)">本轮输入: 仅刚产出的 [G1] (seq=1, pos=4)</text>
+          <text x="664" y="81" text-anchor="middle" class="m" style="font-size:12px">从最前端 Embedding 查 G1 初态 + 读 P1..P4 缓存</text>
+          <line x1="534" y1="93" x2="794" y2="93" class="ln dash"/>
+          <text x="664" y="113" text-anchor="middle" class="b" style="font-size:12px;fill:var(--chart-2)">★ 产出 1：G1 隐状态过 LM Head → 第 2 个新词 G2</text>
+          <text x="664" y="135" text-anchor="middle" class="b" style="font-size:12px;fill:var(--chart-2)">★ 产出 2：把 G1 自身的第 4 步 KV 追加进缓存</text>
+
+          <!-- Bridge to Round k / EOS -->
+          <path d="M810,56 L848,56" style="stroke:var(--chart-2);stroke-width:2.2;fill:none" marker-end="url(#arr)"/>
+          <path d="M810,126 L848,126" class="ln dash" style="stroke:var(--chart-2);stroke-width:1.8" marker-end="url(#arr)"/>
+
+          <!-- Box 3: Subsequent Decode Rounds -->
+          <rect x="850" y="14" width="162" height="140" rx="8" class="cn" style="stroke:var(--chart-2);stroke-width:1.5"/>
+          <text x="931" y="40" text-anchor="middle" class="b" style="font-size:13.5px">解码第 2..k 轮</text>
+          <text x="931" y="65" text-anchor="middle" class="m font-mono" style="font-size:11.5px">送入 G2 → 产 G3</text>
+          <text x="931" y="87" text-anchor="middle" class="m font-mono" style="font-size:11.5px">送入 G3 → 产 G4</text>
+          <text x="931" y="109" text-anchor="middle" class="m font-mono" style="font-size:11.5px">⋯</text>
+          <text x="931" y="133" text-anchor="middle" class="b" style="font-size:12px;fill:var(--error)">产出 &lt;EOS&gt; 即停</text>
+        </svg>
+      </div>
+    </div>
+
     <div class="card space-y-3.5">
       <div class="flex flex-wrap items-center gap-2 text-[14px]">
-        <span id="ph1" class="pill">① 预填充 Prefill</span><span class="text-[var(--muted-foreground)]">→</span>
-        <span id="ph2" class="pill">② 解码 Decode</span>
+        <span id="ph1" class="pill">① 预填充 Prefill（输入 P1..P4 → 产出 G1）</span><span class="text-[var(--muted-foreground)]">→</span>
+        <span id="ph2" class="pill">② 解码 Decode（依次送入 G_k → 存 G_k 缓存并产出 G_{k+1}）</span>
       </div>
       <div class="rounded-lg p-3.5 bg-[var(--background)] space-y-2.5">
         <div class="text-[14.5px]"><b>解码阶段怎么存 KV？</b> <span class="text-[var(--muted-foreground)]">论文对比了 4 种方案（Ouro-1.4B，Table 14），点选切换，下方格子会按该方案演示</span></div>
         <div id="strats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div class="text-[13.5px] text-[var(--muted-foreground)]">预填充阶段不能这样省：论文报告预填充也复用缓存时 GSM8K 下降超过 10 分，所以预填充始终 4 步都算、都存。</div>
+        <div class="text-[13.5px] text-[var(--muted-foreground)]">预填充阶段不能这样省：论文报告预填充也复用缓存时 GSM8K 下降超过 10 分，所以预填充计算过程中 4 步都要算，结束后再按所选策略释放多余步。</div>
       </div>
+
+      <!-- Live Token Relay Bar -->
+      <div id="relayBar" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[13.5px] space-y-1.5"></div>
+
       <div class="flex flex-wrap gap-2">
-        <button id="preBtn" class="btn tab-on">▶ 预填充 prompt</button>
-        <button id="genBtn" class="btn tab-on">▶ 生成下一个 token</button>
+        <button id="preBtn" class="btn tab-on">▶ ① 预填充 Prompt (P1..P4 → 产出 G1)</button>
+        <button id="genBtn" class="btn tab-on">▶ ② 解码下一轮</button>
         <button id="resetBtn" class="btn">重置</button>
       </div>
       <div class="overflow-x-auto"><div id="kvgrid" class="inline-block"></div></div>
-      <div class="flex flex-wrap gap-4 text-[14px] text-[var(--muted-foreground)]">
-        <span><span class="inline-block w-3.5 h-3.5 align-middle hlw rounded-sm"></span> 正在写入</span>
-        <span><span class="inline-block w-3.5 h-3.5 align-middle hlr rounded-sm"></span> 正在读取</span>
-        <span>格子 = 1 个 token 在 1 个循环步内 24 层的 K、V</span>
+      <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px] text-[var(--muted-foreground)]">
+        <span><span class="inline-block w-3.5 h-3.5 align-middle hlw rounded-sm mr-1"></span>写入持久缓存</span>
+        <span><span class="inline-block w-3.5 h-3.5 align-middle hlt rounded-sm mr-1" style="background:color-mix(in srgb,var(--warning) 25%,transparent)"></span>当步临时激活（不入缓存）</span>
+        <span><span class="inline-block w-3.5 h-3.5 align-middle hlr rounded-sm mr-1"></span>读取历史缓存</span>
+        <span><span class="inline-block px-1.5 py-0.2 rounded text-[12px] mr-1" style="border:1px dashed var(--border);text-decoration:line-through">释放</span>用完即回收显存</span>
+        <span>· 格子 = 该输入 token 在 1 个循环步内 24 层的 K、V</span>
       </div>
       <div id="kvmsg" class="text-[15px] leading-relaxed min-h-[54px] p-3 rounded bg-[var(--background)]"></div>
       <div id="kvcount" class="text-[14px] font-mono"></div>
+      <div class="text-[13.5px] leading-relaxed p-3 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+        <b class="text-[var(--foreground)]">「临时」状态的显存去向：</b>解码非保存步（如「只存第 4 步」的第 1～3 步）仍需算出当前单 token 自身的 <math><mrow><msub><mi>k</mi><mtext>cur</mtext></msub><mo>,</mo><msub><mi>v</mi><mtext>cur</mtext></msub></math> 与历史第 4 步缓存临时拼接完成当步自注意力；但它只是 <span class="font-mono">OuroAttention.forward</span> 内的局部激活变量，<b>从未写入持久 KV Cache</b>，当步算完进入下一步时引用立即归零、显存当场被分配器回收复用（格内随即变为 <span style="text-decoration:line-through">释放</span>）。仅在「4 步取平均」方案下，第 1～3 步需先 <span class="font-mono">暂存</span> 累加，待第 4 步写出均值缓存后一并释放。
+      </div>
     </div>
     <div class="card overflow-x-auto">
       <table class="w-full text-[14.5px]">
-        <tr class="text-[var(--muted-foreground)]"><td class="py-1.5"></td><td class="font-semibold">① 预填充</td><td class="font-semibold">② 解码</td></tr>
-        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)]">输入</td><td class="py-2 pr-3">整段 prompt，所有 token <b>并行</b></td><td class="py-2">每次 1 个新 token，<b>逐个</b></td></tr>
-        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)]">主要开销</td><td class="py-2 pr-3">矩阵乘计算</td><td class="py-2">读取权重和历史 K、V</td></tr>
-        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)]">4 步 KV</td><td class="py-2 pr-3">必须都算出（第 <math><mi>t</mi></math> 步注意力要用全部 token 的第 <math><mi>t</mi></math> 步 K、V）</td><td class="py-2">只存第 4 步即可：显存 1/4，GSM8K 78.92 → 78.85</td></tr>
+        <tr class="text-[var(--muted-foreground)]"><td class="py-1.5"></td><td class="font-semibold">① 预填充 Prefill（第 0 轮）</td><td class="font-semibold">② 解码 Decode（第 <math><mi>k</mi></math> 轮，<math><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></math>）</td></tr>
+        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)] whitespace-nowrap">本轮输入</td><td class="py-2 pr-3">整段已知 Prompt <span class="font-mono">[P1, P2, P3, P4]</span>（<span class="font-mono">seq_len = 4</span> 并行送入 <span class="font-mono">Embedding</span>）</td><td class="py-2"><b>仅上一轮刚产出的那 1 个新词</b>（第 1 轮送入 Prefill 产出的 <span class="font-mono">G1</span>，第 <math><mi>k</mi></math> 轮送入 <span class="font-mono">G_k</span>，<span class="font-mono">seq_len = 1</span>）</td></tr>
+        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)] whitespace-nowrap">本轮输出</td><td class="py-2 pr-3"><b>产生输出！</b>取末尾词 <span class="font-mono">P4</span> 的步末隐状态过 <span class="font-mono">lm_head</span> + 采样，<b>直接产出第 1 个生成词 <span class="font-mono">G1</span></b>（前 3 词不产新词）</td><td class="py-2">取当前输入词 <span class="font-mono">G_k</span> 的步末隐状态过 <span class="font-mono">lm_head</span> + 采样，<b>产出下一个新词 <span class="font-mono">G_{k+1}</span></b>（若产出 <span class="font-mono">&lt;EOS&gt;</span> 则立即终止，不再回流）</td></tr>
+        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)] whitespace-nowrap">写入的 KV</td><td class="py-2 pr-3">4 步必须都算出，结束后写入 <span class="font-mono">P1..P4</span> 的缓存（此时刚产出的 <span class="font-mono">G1</span> 尚未进入模型，故缓存中还没有 <span class="font-mono">G1</span> 列）</td><td class="py-2">读取前序全部缓存，算出并追加<b>当前输入词 <span class="font-mono">G_k</span> 自身</b>的第 4 步 K、V（显存 1/4，GSM8K 78.92 → 78.85）</td></tr>
+        <tr class="border-t border-[var(--border)]"><td class="py-2 pr-3 text-[var(--muted-foreground)] whitespace-nowrap">主要开销</td><td class="py-2 pr-3">矩阵乘计算密集（Compute-bound）</td><td class="py-2">读取模型权重与历史 K、V 显存带宽受限（Memory-bound）</td></tr>
       </table>
     </div>
   </section>
@@ -823,13 +911,15 @@ const initCoreIdx=(initIns==='core'&&initSub!=null&&!isNaN(+initSub))?Math.max(0
 let insDecode=(initSub==='dec'), notationOpen=false, ropePos=2, inDetail=(initSub==='rope'||initSub==='mask'?initSub:null), embIdx=1;
 let coreStep=initCoreIdx, coreTimer=null, coreHead=1, coreGqa=(initOpt==='gqa'), coreBidir=false, coreQPos=2, coreORow=0, coreOCol=1, coreNormLn=false, coreFfnStd=false, coreMlpPart=(initCoreIdx===7?3:0);
 let loopUt=1, loopTimer=null, headTrain=(initOpt==='trn'), headRow=3, headCol=(initSub==='dec'?1:3);
+let sampMode='sample', sampTau=0.60, sampTopP=0.90, sampPickedIdx=0;
 const INS_ITEMS=[
   ['in','① 输入 & RoPE'],
   ['emb','② Embedding'],
   ['core','③ 循环主干 <math><msub><mi>f</mi><mi>θ</mi></msub></math>'],
   ['loop','④ ×4 循环与缓存槽'],
   ['head','⑤ 退出门 + LM Head'],
-  ['tree','⑥ 完整模块树 & Config']];
+  ['samp','⑥ 采样选词 & 自回归回流'],
+  ['tree','⑦ 完整模块树 & Config']];
 const SAMPLE_TOKS=[
   {t:'"Solve"',id:1842,vec:['+0.024','-0.051','+0.013','+0.038']},
   {t:'"x"',id:88,vec:['-0.031','+0.044','+0.027','-0.019']},
@@ -865,7 +955,7 @@ function drawIns(){
     (insKey?`<button id="insClose" class="btn ml-auto text-[var(--muted-foreground)]">收起 ▲</button>`:'');
   bar.querySelectorAll('button[data-ik]').forEach(b=>b.onclick=()=>{stopInsTimers();insKey=insKey===b.dataset.ik?null:b.dataset.ik;drawIns();});
   const cl=document.getElementById('insClose');if(cl)cl.onclick=()=>{stopInsTimers();insKey=null;drawIns();};
-  ['in','emb','core','loop','head'].forEach(k=>{
+  ['in','emb','core','loop','head','samp'].forEach(k=>{
     const r=document.getElementById('fn_'+k);if(r)r.classList.toggle('on',insKey===k);
   });
   const box=document.getElementById('insBox');
@@ -884,7 +974,12 @@ function drawIns(){
         <button id="shDec" class="btn !px-2.5 !py-1 font-mono ${insDecode?'tab-on':''}">Decode (batch=1, seq_len=1, past_len=4)</button>
         <button id="togNot" class="btn !px-2.5 !py-1 ${notationOpen?'tab-on':'text-[var(--muted-foreground)]'}">Notation ${notationOpen?'▲':'▼'}</button>
       </div>
-    </div>`+(notationOpen?`
+    </div>
+    <div class="text-[13px] px-3 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">`+
+      (!insDecode
+        ?`<b style="color:var(--chart-1)">① Prefill（第 0 轮）</b>：一次性并行送入 4 个已知 Prompt 词 <span class="font-mono">["Solve","x","+","1"] (pos 0..3)</span> → 存下这 4 词的 <span class="font-mono">KV Cache</span>，同时由末尾词 <span class="font-mono">"1" (pos=3)</span> 过 <span class="font-mono">lm_head</span> <b>当场产出第 1 个新词 <span class="font-mono">G1 = "=" (id=28)</span></b> 交给下一轮 Decode。`
+        :`<b style="color:var(--chart-2)">② Decode（紧接 Prefill 的第 1 轮）</b>：仅把 Prefill 刚产出的 <span class="font-mono">G1 = "=" (id=28, pos=4)</span> 作为唯一输入 <span class="font-mono">(seq_len=1)</span> 送回最前端 <span class="font-mono">Embedding + RoPE</span>（前 4 词直接读 <span class="font-mono">past_len=4</span> 缓存），本轮存下 <span class="font-mono">"="</span> 的缓存并<b>产出第 2 个新词 <span class="font-mono">G2 = "0" (id=15)</span></b>。`)+
+    `</div>`+(notationOpen?`
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] px-3 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
       <span class="font-semibold">Notation:</span>
       <span><span class="font-mono px-1.5 py-0.5 rounded" style="background:color-mix(in srgb,var(--chart-1) 18%,transparent);color:var(--chart-1)"><b>shape: (…)</b></span> = tensor dimensions (metadata)</span>
@@ -1676,9 +1771,12 @@ function drawIns(){
       </div>
 
       <div class="grid sm:grid-cols-2 gap-2.5">
-        <div class="p-3 rounded bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-semibold mb-1" style="color:var(--chart-2)">① 推理阶段怎么从 <span class="font-mono">logits</span> 选出下一个词（仅用末尾行 <math><mrow><mi>m</mi><mo>=</mo><mn>${S-1}</mn></mrow></math>）</div>
-          <div class="text-[var(--muted-foreground)]">自回归生成只需序列<b>最后一行</b> <span class="font-mono">logits[${S-1}, :]</span>（长 <span class="font-mono">49,152</span>，源码设 <span class="font-mono">logits_to_keep=1</span> 时进 <span class="font-mono">lm_head</span> 前即只切片最后一行 <math><msub><mi>h</mi><mn>${S-1}</mn></msub></math>）：<br>• <b>贪心解码</b>：直接取最大分下标 <span class="font-mono">id = argmax(logits[${S-1}])</span>，无需算 <span class="font-mono">softmax</span>；<br>• <b>随机采样</b>：先做 <span class="font-mono">probs = softmax(logits[${S-1}] / τ)</span> 转为总和为 <span class="font-mono">1</span> 的概率分布再抽样出 <span class="font-mono">id</span>，反查 <span class="font-mono">vocab.json</span> 输出文本。</div>
+        <div class="p-3 rounded bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="font-semibold" style="color:var(--chart-2)">① 推理阶段怎么从 <span class="font-mono">logits</span> 选词并进入下一轮生成？</span>
+            <button id="goSamp" class="btn !px-2.5 !py-0.5 text-[12.5px] tab-on">⑥ 采样选词 &amp; 回流图解 →</button>
+          </div>
+          <div class="text-[var(--muted-foreground)]">自回归生成只取<b>末尾行</b> <span class="font-mono">logits[${S-1}, :]</span>（<span class="font-mono">49,152</span> 维），按配置执行<b>贪心取最高分 <span class="font-mono">argmax</span></b> 或<b>温度 <math><mi>τ</mi></math> + Top-<math><mi>p</mi></math> 概率核采样</b>得到 1 个整数 <span class="font-mono">next_id</span>：一路反查 <span class="font-mono">vocab.json</span> 输出文本；另一路直接将该整数作为下一轮唯一 <span class="font-mono">input_ids (1,1)</span> 送回最前端 <span class="font-mono">Embedding + RoPE</span>。</div>
         </div>
         <div class="p-3 rounded bg-[var(--background)] border border-[var(--border)]">
           <div class="font-semibold mb-1" style="color:var(--chart-1)">② 训练阶段前 <span class="font-mono">${S}</span> 行怎么用 &amp; 存储形状说明</div>
@@ -1686,6 +1784,7 @@ function drawIns(){
         </div>
       </div>
     </div>`;
+    const gs=document.getElementById('goSamp');if(gs)gs.onclick=()=>{insKey='samp';drawIns();};
     document.getElementById('hdInf').onclick=()=>{headTrain=false;drawIns();};
     document.getElementById('hdTrn').onclick=()=>{headTrain=true;drawIns();};
     const lmp=document.getElementById('lmPre'), lmd=document.getElementById('lmDec');
@@ -1707,6 +1806,167 @@ function drawIns(){
       drawIns();
     });
 
+  }else if(insKey==='samp'){
+    const CANDS=insDecode?[
+      {id:15,tok:'"0"',z:9.5},
+      {id:17,tok:'"2"',z:8.3},
+      {id:16,tok:'"1"',z:7.4},
+      {id:88,tok:'"x"',z:5.8},
+      {id:28,tok:'"="',z:2.9}
+    ]:[
+      {id:28,tok:'"="',z:9.8},
+      {id:314,tok:'"≈"',z:8.6},
+      {id:60,tok:'"≤"',z:7.7},
+      {id:12,tok:'"+"',z:6.1},
+      {id:16,tok:'"1"',z:3.5}
+    ];
+    const isGreedy=(sampMode==='greedy');
+    const scaled=CANDS.map(c=>c.z/sampTau);
+    const maxS=Math.max(...scaled);
+    const exps=scaled.map(s=>Math.exp(s-maxS));
+    const sumE=exps.reduce((a,b)=>a+b,0);
+    const probs=exps.map(e=>e/sumE);
+    let cumP=0;
+    const keepMask=probs.map((p,idx)=>{
+      const keep=(idx===0)||(cumP<sampTopP-1e-9);
+      cumP+=p;
+      return keep;
+    });
+    const keptSum=probs.reduce((a,p,idx)=>a+(keepMask[idx]?p:0),0);
+    const renorm=probs.map((p,idx)=>isGreedy?(idx===0?1:0):(keepMask[idx]?p/keptSum:0));
+    if(isGreedy||!keepMask[sampPickedIdx])sampPickedIdx=0;
+    const picked=CANDS[sampPickedIdx];
+    const curPos=insDecode?4:3, nextPos=curPos+1;
+    const ctxStr=insDecode?'Solve x + 1 =':'Solve x + 1';
+
+    const candRows=CANDS.map((c,idx)=>{
+      const kept=isGreedy?(idx===0):keepMask[idx];
+      const isWin=(idx===sampPickedIdx);
+      const pRaw=(probs[idx]*100).toFixed(1), pFin=(renorm[idx]*100).toFixed(1);
+      return `<tr class="border-t border-[var(--border)]" style="${isWin?'background:color-mix(in srgb,var(--warning) 18%,transparent)':(!kept?'opacity:.48':'')}">
+        <td class="py-1.5 pr-2 font-mono font-semibold">v=${c.id} ${c.tok}</td>
+        <td class="py-1.5 px-2 font-mono text-right">+${c.z.toFixed(1)}</td>
+        <td class="py-1.5 px-2 font-mono text-right">${isGreedy?'— (不缩放)':('+'+(c.z/sampTau).toFixed(2))}</td>
+        <td class="py-1.5 px-2 font-mono text-right">${isGreedy?'— (跳过)':pRaw+'%'}</td>
+        <td class="py-1.5 px-2 text-center font-mono text-[12.5px]">${isGreedy?(idx===0?'<span style="color:var(--chart-2);font-weight:700">★ 最大分</span>':'淘汰'):(kept?'<span style="color:var(--chart-2);font-weight:700">✓ 入选核 V_p</span>':'<span>✕ 截断置 0</span>')}</td>
+        <td class="py-1.5 pl-2 w-[210px]">
+          <div class="flex items-center gap-2">
+            <div class="flex-1 h-2.5 rounded bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+              <div class="h-full" style="width:${renorm[idx]*100}%;background:${isWin?'var(--warning)':'var(--chart-2)'}"></div>
+            </div>
+            <span class="font-mono text-[12.5px] w-12 text-right ${isWin?'font-bold':''}">${pFin}%</span>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    box.innerHTML=hdr('⑥ 从 logits 选出 next_id（贪心 vs 概率采样）与外层自回归回流闭环','Sampler + Detokenizer + Autoregressive Loop','0 (推理逻辑，无训练参数)')+
+    `<div class="rounded-lg p-4 bg-[var(--card)] border border-[var(--border)] space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <div class="font-semibold text-[15px]">第一步：如何从末尾位置 <span class="font-mono">49,152</span> 维未归一化打分 <span class="font-mono">logits</span> 选出唯一整数 <span class="font-mono">next_id</span>？（前文：<span class="font-mono">"${ctxStr}"</span>）</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="smGrd" class="btn ${isGreedy?'tab-on':''}">策略 A：贪心解码 Greedy (直接取最高分)</button>
+          <button id="smSmp" class="btn ${!isGreedy?'tab-on':''}">策略 B：温度 τ + Top-p 概率采样 (默认推理)</button>
+        </div>
+      </div>`+
+      (!isGreedy?`
+      <div class="grid sm:grid-cols-[1fr_1fr_auto] gap-3 items-center p-3 rounded bg-[var(--background)] border border-[var(--border)] text-[13.5px]">
+        <label class="space-y-1">
+          <div class="flex justify-between"><span>温度系数 <math><mi>τ</mi></math>（越小越集中于最高分，Ouro 推理常用 <span class="font-mono">0.6</span>）</span><span class="font-mono font-bold">${sampTau.toFixed(2)}</span></div>
+          <input id="tauRng" type="range" min="0.20" max="1.50" step="0.05" value="${sampTau}" class="w-full accent-[var(--primary)]">
+        </label>
+        <label class="space-y-1">
+          <div class="flex justify-between"><span>核采样阈值 <span class="font-mono">Top-p</span>（保留累计达 <math><mi>p</mi></math> 的高概率词，过滤长尾噪声）</span><span class="font-mono font-bold">${sampTopP.toFixed(2)}</span></div>
+          <input id="toppRng" type="range" min="0.50" max="1.00" step="0.05" value="${sampTopP}" class="w-full accent-[var(--primary)]">
+        </label>
+        <button id="rollBtn" class="btn tab-on font-semibold">🎲 按概率抽样 1 次</button>
+      </div>`:`
+      <div class="p-3 rounded bg-[var(--background)] border border-[var(--border)] text-[13.5px] text-[var(--muted-foreground)]">
+        <b class="text-[var(--foreground)]">贪心解码（<span class="font-mono">do_sample = False</span>）：</b>由于指数函数单调递增，最大 <span class="font-mono">logit</span> 必对应最大概率，故<b>无需计算 <span class="font-mono">softmax</span></b>，直接执行 <math><mrow><msub><mi>v</mi><mtext>next</mtext></msub><mo>=</mo><munder><mtext>argmax</mtext><mi>v</mi></munder><mspace width="0.2em"/><msub><mi>z</mi><mi>v</mi></msub></mrow></math> 选出最高分下标（结果完全确定，但数千词长思维链生成中易出现句式重复）。
+      </div>`)+
+      `<div class="overflow-x-auto">
+        <table class="w-full text-left text-[13.5px]">
+          <thead><tr class="text-[var(--muted-foreground)] text-[12.5px]">
+            <th class="py-1 pr-2">候选词 ID</th>
+            <th class="py-1 px-2 text-right">原始打分 <math><msub><mi>z</mi><mi>v</mi></msub></math></th>
+            <th class="py-1 px-2 text-right">温度缩放 <math><mrow><msub><mi>z</mi><mi>v</mi></msub><mo>/</mo><mi>τ</mi></mrow></math></th>
+            <th class="py-1 px-2 text-right">Softmax <math><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></math></th>
+            <th class="py-1 px-2 text-center">Top-p 过滤</th>
+            <th class="py-1 pl-2">最终采样分布 <math><mrow><mover><mi>P</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></math></th>
+          </tr></thead>
+          <tbody>${candRows}</tbody>
+        </table>
+      </div>
+      <div class="fbox text-[14px]">`+
+      (isGreedy
+        ?`<math display="block"><mrow><msub><mi>v</mi><mtext>next</mtext></msub><mo>=</mo><munder><mtext>argmax</mtext><mrow><mi>v</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>49151</mn><mo stretchy="false">}</mo></mrow></munder><mspace width="0.25em"/><msub><mi>z</mi><mi>v</mi></msub><mo>=</mo><mn>${picked.id}</mn><mspace width="1em"/><mo stretchy="false">(</mo><mtext>对应词元 </mtext><mtext>${picked.tok}</mtext><mo stretchy="false">)</mo></mrow></math>`
+        :`<math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>exp</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mi>v</mi></msub><mo>/</mo><mi>τ</mi><mo stretchy="false">)</mo></mrow><mrow><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>49151</mn></msubsup><mi>exp</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>/</mo><mi>τ</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.8em"/><mover><mo>⟶</mo><mrow><mtext>Top-</mtext><mi>p</mi><mtext> 截断重归一化</mtext></mrow></mover><mspace width="0.8em"/><mover><mi>P</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>𝕀</mi><mo stretchy="false">[</mo><mi>v</mi><mo>∈</mo><msub><mi>𝒱</mi><mi>p</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><msub><mi>𝒱</mi><mi>p</mi></msub></mrow></msub><mi>P</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.8em"/><mover><mo>⟶</mo><mtext>Multinomial</mtext></mover><mspace width="0.8em"/><msub><mi>v</mi><mtext>next</mtext></msub><mo>=</mo><mn>${picked.id}</mn></mrow></math>`)+
+      `</div>
+    </div>
+
+    <div class="rounded-lg p-4 bg-[var(--card)] space-y-3" style="border:1.5px solid var(--chart-2)">
+      <div class="font-semibold text-[15px]">第二步：选出整数 <span class="font-mono">next_id = ${picked.id}</span> 之后去哪了？—— 双支路分流与外层自回归回流路径</div>
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 980 208" class="w-full max-w-[1120px] mx-auto min-w-[820px]">
+          <!-- Selected integer next_id -->
+          <rect x="8" y="62" width="176" height="82" rx="7" class="c4 on"/>
+          <text x="96" y="86" text-anchor="middle" class="b font-mono">选中离散整数 ID</text>
+          <text x="96" y="110" text-anchor="middle" class="b font-mono" style="font-size:15px;fill:var(--warning)">next_id = ${picked.id}</text>
+          <text x="96" y="131" text-anchor="middle" class="m font-mono" style="font-size:11.5px">int64 标量 (非 2048 维向量)</text>
+
+          <!-- Top branch: CPU detokenize to user -->
+          <path d="M184,84 L216,44 L238,44" class="ln" marker-end="url(#arr)"/>
+          <rect x="240" y="12" width="344" height="64" rx="7" class="cn"/>
+          <text x="412" y="34" text-anchor="middle" class="b" style="font-size:13px">支路 A（面向用户显示 · CPU 侧反查词表）</text>
+          <text x="412" y="55" text-anchor="middle" class="m font-mono" style="font-size:12px">若 id == eos_token_id 则终止；否则查 vocab.json[${picked.id}]</text>
+          <line x1="584" y1="44" x2="616" y2="44" class="ln" marker-end="url(#arr)"/>
+          <rect x="618" y="16" width="176" height="56" rx="7" class="c2"/>
+          <text x="706" y="40" text-anchor="middle" class="b" style="font-size:13.5px">流式输出字符 ${picked.tok}</text>
+          <text x="706" y="60" text-anchor="middle" class="m" style="font-size:11.5px">此文本不再重新做 BPE 分词</text>
+
+          <!-- Bottom branch: GPU next decode step back to front -->
+          <path d="M184,122 L216,154 L238,154" class="ln" style="stroke:var(--chart-2);stroke-width:2" marker-end="url(#arr)"/>
+          <rect x="240" y="116" width="256" height="78" rx="7" class="c1"/>
+          <text x="368" y="138" text-anchor="middle" class="b" style="font-size:13px">支路 B：回模型最前端 ① 输入 &amp; RoPE</text>
+          <text x="368" y="159" text-anchor="middle" class="b font-mono" style="font-size:12px;fill:var(--chart-1)">input_ids = [[${picked.id}]] (1, seq=1)</text>
+          <text x="368" y="179" text-anchor="middle" class="m font-mono" style="font-size:11.5px">position_ids = [[${nextPos}]] (仅此 1 个新词!)</text>
+          <line x1="496" y1="155" x2="522" y2="155" class="ln" style="stroke:var(--chart-2);stroke-width:2" marker-end="url(#arr)"/>
+
+          <rect x="524" y="116" width="204" height="78" rx="7" class="c5"/>
+          <text x="626" y="138" text-anchor="middle" class="b" style="font-size:13px">② Embedding 查第 ${picked.id} 行</text>
+          <foreignObject x="528" y="144" width="196" height="24"><div class="fsvg font-bold text-[12.5px]">得新位置初态&nbsp;<math><msubsup><mi>h</mi><mn>${nextPos}</mn><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup></math>&nbsp;<span class="font-mono">(1,1,2048)</span></div></foreignObject>
+          <text x="626" y="182" text-anchor="middle" class="m" style="font-size:11.5px">不能跳过此步直接塞进循环层</text>
+          <line x1="728" y1="155" x2="754" y2="155" class="ln" style="stroke:var(--chart-2);stroke-width:2" marker-end="url(#arr)"/>
+
+          <rect x="756" y="110" width="216" height="88" rx="7" class="c2"/>
+          <foreignObject x="760" y="116" width="208" height="24"><div class="fsvg font-bold text-[13px]">③ 进入&nbsp;<math><msub><mi>f</mi><mi>θ</mi></msub></math>&nbsp;从第 1 步重跑循环</div></foreignObject>
+          <text x="864" y="156" text-anchor="middle" class="m font-mono" style="font-size:11.5px">t = 1 → 2 → … → t*</text>
+          <text x="864" y="176" text-anchor="middle" class="b" style="font-size:11.5px;fill:var(--chart-2)">前序位置 0..${curPos} 只读 KV Cache</text>
+        </svg>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2.5 text-[13.5px]">
+        <div class="p-3 rounded bg-[var(--background)] border border-[var(--border)]">
+          <b style="color:var(--chart-1)">为什么不能直接把输出跳进循环主干 <math><msub><mi>f</mi><mi>θ</mi></msub></math>？</b>
+          <div class="text-[var(--muted-foreground)] mt-0.5"><math><msub><mi>f</mi><mi>θ</mi></msub></math> 内部循环（<math><mrow><msubsup><mi>h</mi><mi>m</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>→</mo><msubsup><mi>h</mi><mi>m</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow></math>）仅在同一位置 <math><mi>m</mi></math> 内迭代连续向量；而跨词生成时已推进到新位置 <math><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math> 并做出了离散选词决策（例如采样可能抽中第二高分词），旧位置末尾向量 <math><msubsup><mi>h</mi><mi>m</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msubsup></math> 并非新词的词向量，必须由整数 <span class="font-mono">next_id</span> 重新经 <span class="font-mono">Embedding</span> 查出 <math><msubsup><mi>h</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup></math> 并配新位置 <span class="font-mono">RoPE</span>。</div>
+        </div>
+        <div class="p-3 rounded bg-[var(--background)] border border-[var(--border)]">
+          <b style="color:var(--chart-2)">回到模型最前端时，为什么无需重算整句？</b>
+          <div class="text-[var(--muted-foreground)] mt-0.5">第一，直接把整数 <span class="font-mono">next_id</span> 喂回 <span class="font-mono">input_ids</span>，无需转成文本再跑一次 BPE 分词；第二，位置 <span class="font-mono">0..${curPos}</span> 的所有历史词均保存在 <span class="font-mono">KV Cache</span>（第 4 步缓存）中，因此回到最前端进入 <span class="font-mono">Embedding</span> 的始终<b>只有刚产生的这 1 个新词（<span class="font-mono">seq_len = 1</span>）</b>。</div>
+        </div>
+      </div>
+    </div>`;
+    const bg=document.getElementById('smGrd'), bs=document.getElementById('smSmp');
+    if(bg)bg.onclick=()=>{sampMode='greedy';sampPickedIdx=0;drawIns();};
+    if(bs)bs.onclick=()=>{sampMode='sample';drawIns();};
+    const tr=document.getElementById('tauRng'), pr=document.getElementById('toppRng'), rb=document.getElementById('rollBtn');
+    if(tr)tr.oninput=()=>{sampTau=+tr.value;drawIns();};
+    if(pr)pr.oninput=()=>{sampTopP=+pr.value;drawIns();};
+    if(rb)rb.onclick=()=>{
+      let r=Math.random(), acc=0, chosen=0;
+      for(let i=0;i<renorm.length;i++){acc+=renorm[i];if(r<=acc){chosen=i;break;}}
+      sampPickedIdx=chosen;drawIns();
+    };
+
   }else if(insKey==='tree'){
     const bf16GiB=(TOT*2/1024/1024/1024).toFixed(2);
     const ePct=(P_EMB/TOT*100).toFixed(1), cPct=(P_CORE/TOT*100).toFixed(1), hPct=((P_HEAD+P_GATE)/TOT*100).toFixed(1);
@@ -1716,8 +1976,9 @@ function drawIns(){
       ['core','MHA (16 heads)',`shape:(1, 16, ${S}, dim=128)`,'--chart-1'],
       ['core','SwiGLU FFN',`shape:(1, ${S}, inter=5632)`,'--chart-2'],
       ['loop',`×${Lc}L×4ut norm`,`shape:(1, ${S}, hidden=2048)`,'--chart-3'],
-      ['head','gate / lm_head',`shape:(1,${S},1) & (1,${S},49152)`,'--chart-4']];
-    box.innerHTML=hdr(`⑥ Ouro-${Lc===24?'1.4B':'2.6B'} 全链路 shape 总览、PyTorch 模块树与 Config`,'OuroForCausalLM',`${cm(TOT)} (${bf16GiB} GiB bf16)`)+
+      ['head','gate / lm_head',`shape:(1,${S},1) & (1,${S},49152)`,'--chart-4'],
+      ['samp','Sampler → next_id',`int64 → 回 input_ids(1,1)`,'--chart-2']];
+    box.innerHTML=hdr(`⑦ Ouro-${Lc===24?'1.4B':'2.6B'} 全链路 shape 总览、PyTorch 模块树与 Config`,'OuroForCausalLM',`${cm(TOT)} (${bf16GiB} GiB bf16)`)+
     `<div class="space-y-1.5">
       <div class="text-[13.5px] text-[var(--muted-foreground)]">End-to-end tensor <span class="font-mono">shape</span> flow（点击任意节点可跳至对应图解）：</div>
       <div class="flex flex-wrap items-center gap-1.5">`+
@@ -1783,8 +2044,8 @@ function drawIns(){
   if(bd)bd.onclick=()=>{insDecode=true;if(insKey==='head'){headCol=1;}drawIns();if(typeof drawTab2==='function')drawTab2();};
   if(bn)bn.onclick=()=>{notationOpen=!notationOpen;drawIns();};
 }
-document.querySelectorAll('#fn_in,#fn_emb,#fn_core,#fn_loop,#fn_head').forEach(r=>{
-  const g=r.parentElement;if(g&&g.dataset.ins)g.onclick=()=>{stopInsTimers();const k=g.dataset.ins;insKey=insKey===k?null:k;drawIns();};
+document.querySelectorAll('.fnode[data-ins]').forEach(g=>{
+  g.onclick=()=>{stopInsTimers();const k=g.dataset.ins;insKey=insKey===k?null:k;drawIns();};
 });
 
 // ---------- Shared Interactive Core Module Workbench (Tab 1 ③ & Tab 2) ----------
@@ -2733,7 +2994,11 @@ function drawLoss(){
 drawLoss();
 
 // ---------- prefill / decode / KV ----------
-const P=4, GMAX=10;let G=0,prefilled=false,strat='last',anim=null,busy=false;
+const P=4, GMAX=6;let G=0,prefilled=false,strat='last',anim=null,busy=false;
+const PTOKS=['"Solve"','"x"','"+"','"1"'];
+// GTOKS[0] = G1 (output of Prefill, input of Decode Round 1); GTOKS[k] = G_{k+1} (output of Decode Round k)
+const GTOKS=['"="','"0"','"⇒"','"x"','"="','"-1"','"&lt;EOS&gt;"'];
+const GTOKS_RAW=['"="','"0"','"⇒"','"x"','"="','"-1"','"<EOS>"'];
 const STRATS={
   full:{name:'4 步都存',keep:null,mem:'显存 1×（基线）',gsm:78.92,math:82.40,tag:'基线',c:'--muted-foreground'},
   first:{name:'只存第 1 步',keep:0,mem:'显存 1/4',gsm:18.73,math:8.43,tag:'分数大幅下降',c:'--error'},
@@ -2742,11 +3007,11 @@ const STRATS={
 const ST={pre:'background:color-mix(in srgb,var(--chart-1) 40%,transparent)',
   gen:'background:color-mix(in srgb,var(--chart-2) 45%,transparent)',
   sh:'background:color-mix(in srgb,var(--chart-4) 50%,transparent)',
-  tmp:'background:color-mix(in srgb,var(--warning) 25%,transparent)',
+  tmp:'background:color-mix(in srgb,var(--warning) 28%,transparent);font-weight:600',
+  hold:'background:color-mix(in srgb,var(--warning) 20%,transparent)',
   empty:'border:1px dashed var(--border)',
-  freed:'border:1px dashed var(--border);color:var(--muted-foreground);text-decoration:line-through',
-  none:'border:1px dashed var(--border);color:var(--muted-foreground)'};
-const TX={pre:'KV',gen:'KV',sh:'KV',tmp:'临时',empty:'',freed:'释放',none:'—'};
+  freed:'border:1px dashed var(--border);color:var(--muted-foreground);text-decoration:line-through'};
+const TX={pre:'KV',gen:'KV',sh:'KV',tmp:'临时',hold:'暂存',empty:'',freed:'释放'};
 const bar=(lab,v,c)=>`<div class="flex items-center gap-1.5"><span class="w-16 text-[var(--muted-foreground)]">${lab}</span><div class="flex-1 h-2 rounded bg-[var(--card)] overflow-hidden"><div class="h-full" style="width:${v}%;background:var(${c})"></div></div><span class="w-10 text-right font-mono">${v.toFixed(1)}</span></div>`;
 function drawStrats(){
   document.getElementById('strats').innerHTML=Object.entries(STRATS).map(([k,s])=>
@@ -2766,57 +3031,114 @@ function info(t,j){
   else if(newCol&&t>anim.t)kind='empty';
   else if(k===null)kind='gen';
   else if(k===t)kind='sh';
-  else kind=(newCol&&t===anim.t)?'tmp':'none';
-  let w=false,r=false;
-  if(anim){ if(anim.k==='pre')w=isP&&t===anim.t&&t<4;
-    else if(newCol)w=t===anim.t||(t===4&&anim.t===3);
-    else if(j<last)r=k===null?t===anim.t:t===k; }
-  return {kind,w,r};
+  else if(k===4)kind=newCol?'hold':'freed';
+  else kind=(newCol&&t===anim.t)?'tmp':'freed';
+  let w=false,tmpAct=false,r=false;
+  if(anim){
+    if(anim.k==='pre'){ w=isP&&t===anim.t&&t<4; }
+    else if(newCol){
+      if(k===null)w=(t===anim.t);
+      else if(k===4){ if(t===4&&anim.t===3)w=true; else if(t===anim.t)tmpAct=true; }
+      else{ if(t===anim.t){ if(t===k)w=true; else tmpAct=true; } }
+    }else if(j<last){ r=(k===null?t===anim.t:t===k); }
+  }
+  return {kind,w,tmpAct,r};
 }
 function drawKV(){
   const n=P+G,rows=strat==='avg'?5:4;
   let h='<div class="flex gap-1 items-center mb-1"><div style="width:78px"></div>';
-  for(let j=0;j<n;j++)h+=`<div class="cell font-semibold" style="height:20px;color:var(${j<P?'--chart-1':'--chart-2'})">${j<P?'P'+(j+1):'G'+(j-P+1)}</div>`;
+  for(let j=0;j<n;j++){
+    const lbl=j<P?('P'+(j+1)):('G'+(j-P+1));
+    const sub=j<P?PTOKS[j]:GTOKS[j-P];
+    h+=`<div class="cell flex-col !h-[38px] leading-tight" style="color:var(${j<P?'--chart-1':'--chart-2'})"><span class="font-semibold text-[12.5px]">${lbl}</span><span class="font-mono text-[11px] text-[var(--muted-foreground)]">${sub}</span></div>`;
+  }
   h+='</div>';
   for(let t=0;t<rows;t++){
     h+=`<div class="flex gap-1 items-center mb-1 ${t===4?'pt-1 border-t border-dashed border-[var(--border)]':''}"><div class="text-[14px]" style="width:78px">${t<4?'第 '+(t+1)+' 步':'4 步平均'}</div>`;
     for(let j=0;j<n;j++){const c=info(t,j);
-      h+=`<div class="cell ${c.w?'hlw':c.r?'hlr':''}" style="${ST[c.kind]}">${TX[c.kind]}</div>`;}
+      h+=`<div class="cell ${c.w?'hlw':c.tmpAct?'hlt':c.r?'hlr':''}" style="${ST[c.kind]}">${TX[c.kind]}</div>`;}
     h+='</div>';}
-  h+=`<div class="flex gap-1 mt-1 text-[13px] text-[var(--muted-foreground)]"><div style="width:78px"></div><div style="width:${P*52-4}px" class="text-center border-t border-[var(--chart-1)] pt-0.5">prompt（预填充）</div>${G?`<div style="width:${G*52-4}px" class="text-center border-t border-[var(--chart-2)] pt-0.5">生成（解码）</div>`:''}</div>`;
+  h+=`<div class="flex gap-1 mt-1 text-[13px] text-[var(--muted-foreground)]"><div style="width:78px"></div><div style="width:${P*52-4}px" class="text-center border-t border-[var(--chart-1)] pt-0.5">Prompt 输入（预填充写入）</div>${G?`<div style="width:${G*52-4}px" class="text-center border-t border-[var(--chart-2)] pt-0.5">已回流送入解码的生成词</div>`:''}</div>`;
   document.getElementById('kvgrid').innerHTML=h;
   let stored=0;for(let t=0;t<rows;t++)for(let j=0;j<n;j++){const k=info(t,j).kind;if(k==='pre'||k==='gen'||k==='sh')stored++;}
-  document.getElementById('kvcount').innerHTML=`当前缓存 <b>${stored}</b> 格`+(prefilled?`　｜　「4 步都存」需要 4 × ${n} = ${4*n} 格`:'');
+  document.getElementById('kvcount').innerHTML=`当前持久缓存 <b>${stored}</b> 格`+(prefilled?`　｜　「4 步都存」需要 4 × ${n} = ${4*n} 格`:'');
   document.getElementById('ph1').classList.toggle('pill-on',!prefilled);
   document.getElementById('ph2').classList.toggle('pill-on',prefilled);
   document.getElementById('preBtn').disabled=busy||prefilled;
+  const decDone=(G>=GMAX&&!busy);
   document.getElementById('genBtn').disabled=busy||!prefilled||G>=GMAX;
+  const curReadyIdx=busy?(anim.k==='pre'?-1:G-1):(prefilled?G:-1);
+  if(!prefilled){
+    document.getElementById('genBtn').textContent='▶ ② 解码下一轮（需先完成预填充产出 G1）';
+  }else if(decDone){
+    document.getElementById('genBtn').textContent='✓ 已产出 <EOS> 结束符，生成结束';
+  }else{
+    const nextInIdx=busy?(anim.k==='pre'?0:G-1):G;
+    document.getElementById('genBtn').textContent=`▶ ② 解码第 ${nextInIdx+1} 轮：送入 G${nextInIdx+1} (${GTOKS_RAW[nextInIdx]}) → 存 G${nextInIdx+1} 缓存并产出 G${nextInIdx+2}`;
+  }
+
+  // Live Token Relay Bar
+  const rb=document.getElementById('relayBar');
+  if(rb){
+    let chips=PTOKS.map((tk,i)=>{
+      const cached=prefilled||(anim&&anim.k==='pre');
+      return `<span class="px-2 py-0.5 rounded font-mono text-[12.5px]" style="background:color-mix(in srgb,var(--chart-1) ${cached?22:10}%,transparent);border:1px solid var(--chart-1)">P${i+1}:${tk}${prefilled?' ✓':''}</span>`;
+    }).join(' ');
+    const producedCount=prefilled?(busy&&anim&&anim.k==='dec'?G:G+1):0;
+    for(let gIdx=0;gIdx<producedCount;gIdx++){
+      const inCache=(gIdx < (busy&&anim&&anim.k==='dec'?G-1:G));
+      const isRunningNow=(busy&&anim&&anim.k==='dec'&&gIdx===G-1);
+      const isEos=(gIdx===GMAX);
+      if(isEos){
+        chips+=` <span class="text-[var(--muted-foreground)]">→</span> <span class="px-2 py-0.5 rounded font-mono text-[12.5px] font-bold" style="background:color-mix(in srgb,var(--error) 20%,transparent);border:1.5px solid var(--error)">G${gIdx+1}:${GTOKS[gIdx]} (终止，不回流)</span>`;
+      }else if(inCache){
+        chips+=` <span class="text-[var(--muted-foreground)]">→</span> <span class="px-2 py-0.5 rounded font-mono text-[12.5px]" style="background:color-mix(in srgb,var(--chart-2) 22%,transparent);border:1px solid var(--chart-2)">G${gIdx+1}:${GTOKS[gIdx]} ✓已缓存</span>`;
+      }else if(isRunningNow){
+        chips+=` <span class="text-[var(--muted-foreground)]">→</span> <span class="px-2 py-0.5 rounded font-mono text-[12.5px] font-bold" style="background:color-mix(in srgb,var(--warning) 30%,transparent);border:1.5px solid var(--warning)">G${gIdx+1}:${GTOKS[gIdx]} (当前输入中…)</span>`;
+      }else{
+        chips+=` <span class="text-[var(--muted-foreground)]">→</span> <span class="px-2 py-0.5 rounded font-mono text-[12.5px] font-bold" style="background:color-mix(in srgb,var(--warning) 26%,transparent);border:1.5px dashed var(--warning)">★ G${gIdx+1}:${GTOKS[gIdx]} (${gIdx===0?'Prefill':'上轮'}刚产出 · 待送回输入)</span>`;
+      }
+    }
+    const statusLine=!prefilled
+      ?'<b>当前序列接力状态：</b>尚未运行。点击下方「预填充 Prompt」，一次性送入 <span class="font-mono">P1..P4</span>。'
+      :(decDone
+        ?'<b>当前序列接力状态：</b>解码第 6 轮已产出结束符 <span class="font-mono">&lt;EOS&gt;</span>，无需再送回模型，整句生成完毕。'
+        :`<b>当前序列接力状态：</b>${curReadyIdx===0?'Prefill 末尾 <span class="font-mono">P4</span> 已产出首个新词':'上一轮解码已产出新词'} <span class="font-mono font-bold" style="color:var(--warning)">G${(busy?G:G+1)} = ${GTOKS[busy?G-1:G]}</span>（注意此时它还不在下方 KV 网格中，下一轮把它作为 <span class="font-mono">seq_len=1</span> 输入送进模型后才会算出它的 KV 列并产出下一个词）。`);
+    rb.innerHTML=`<div>${statusLine}</div><div class="flex flex-wrap items-center gap-1 pt-0.5">${chips}</div>`;
+  }
   drawStrats();
 }
 const msg=h=>document.getElementById('kvmsg').innerHTML=h;
 function idleMsg(){
-  if(!prefilled)return msg('<b>① 预填充</b>：整段 prompt（P1–P4）一次性送入模型，4 个循环步的 K、V 都要算出。点击“预填充 prompt”。');
+  if(!prefilled)return msg('<b>① 预填充（Prefill）</b>：整段已知 Prompt（<span class="font-mono">P1:"Solve", P2:"x", P3:"+", P4:"1"</span>）一次性并行送入模型，既算出 <span class="font-mono">P1..P4</span> 的 K、V 缓存，又由末尾词 <span class="font-mono">P4</span> 直接产出第 1 个新词 <span class="font-mono">G1</span>。点击上方“① 预填充 Prompt”。');
   const m={
     full:'方案「4 步都存」：4 行全部保留，缓存是同结构普通模型的 4 倍。',
-    first:'方案「只存第 1 步」：之后每一步都读第 1 行，第 2–4 行释放。第 1 步的表示太浅，GSM8K 从 78.92 降到 18.73。',
+    first:'方案「只存第 1 步」：之后每一步都读第 1 行，第 2–4 行释放。第 1 步表示太浅，GSM8K 从 78.92 降到 18.73。',
     last:'方案「只存第 4 步」：之后每一步都读第 4 行，第 1–3 行释放；缓存降到 1/4，GSM8K 只降 0.07（78.92 → 78.85）。',
     avg:'方案「4 步取平均」：4 行平均成 1 行供后续读取；缓存 1/4，MATH500 降 3.88（82.40 → 78.52），比只存第 4 步多降 1.88。'}[strat];
-  msg(`预填充完成。${m}<br><b>② 解码</b>：点击“生成下一个 token”。`);
+  msg(`<b>预填充完成！</b>① <span class="font-mono">P1..P4</span> 缓存已就绪（${m}）<br>② 末尾词 <span class="font-mono">P4 ("1")</span> 经 <span class="font-mono">LM Head</span> 已<b>当场产出第 1 个生成词 <span class="font-mono" style="color:var(--warning)">G1 = "="</span></b>！点击“解码第 1 轮”将 <span class="font-mono">G1</span> 作为输入送回模型最前端以生成 <span class="font-mono">G2</span>。`);
 }
 function decMsg(t){
-  const k=STRATS[strat].keep,g=`<b>解码 G${G} · 第 ${t+1} 步</b>：`;
-  if(k===null)return g+`读第 ${t+1} 行的历史 K、V（蓝虚框），把自己的 K、V 写入第 ${t+1} 行（黄框）。`;
-  if(k===4)return g+(t<3?'读“4 步平均”行的历史 K、V；本步 K、V 先临时保留。':'4 步算完，把 4 步 K、V 的平均写入“4 步平均”行。');
-  return g+`读第 ${k+1} 行的历史 K、V（蓝虚框）；`+(t===k?`把自己的 K、V 写入第 ${k+1} 行保存。`:'本步 K、V 只临时使用，不保存。');
+  const k=STRATS[strat].keep, inTok=GTOKS[G-1], g=`<b>解码第 ${G} 轮（输入 G${G}=${inTok}, pos=${P+G-1}）· 第 ${t+1} 步</b>：`;
+  if(k===null)return g+`读第 ${t+1} 行的历史 K、V（蓝虚框），把 <span class="font-mono">G${G}</span> 的 K、V 写入第 ${t+1} 行持久缓存（黄实框）。`;
+  if(k===4)return g+(t<3?`读“4 步平均”行的历史 K、V；<span class="font-mono">G${G}</span> 本步自身 K、V 先暂存累加（待第 4 步求均值后释放）。`:`4 步算完，把 <span class="font-mono">G${G}</span> 的 4 步 K、V 均值写入“4 步平均”行持久保存，随后释放第 1～4 步暂存张量。`);
+  const prevFreed=(t>0&&(t-1)!==k)?`第 ${t} 步临时 K、V 已当场释放；`:'';
+  return g+prevFreed+`读第 ${k+1} 行的历史 K、V（蓝虚框）；`+(t===k?`把 <span class="font-mono">G${G}</span> 第 ${k+1} 步 K、V 正式写入持久 KV Cache（黄实框），并送入 <span class="font-mono">LM Head</span> 预测下一词 <span class="font-mono">G${G+1}</span>。`:`<span class="font-mono">G${G}</span> 本步自身 K、V（琥珀虚框「临时」）仅在算子内参与当步注意力，不写入 KV Cache，本步结束立即释放。`);
 }
 function run(kind){
   busy=true;let t=0;anim={k:kind,t:0};
   const step=()=>{anim.t=t;drawKV();
-    msg(kind==='pre'?`<b>预填充 · 第 ${t+1} 步</b>：P1–P4 <b>同时</b>经过 <math><msub><mi>f</mi><mi>θ</mi></msub></math>，一起写入第 ${t+1} 行（黄框）。每个 token 只看它左边的 token（因果掩码）。`:decMsg(t));
+    msg(kind==='pre'?`<b>预填充 · 第 ${t+1} 步</b>：<span class="font-mono">P1..P4</span> <b>同时</b>经过 <math><msub><mi>f</mi><mi>θ</mi></msub></math>，一起算出第 ${t+1} 行 K、V（黄框）${t===3?'，步末取末尾 <span class="font-mono">P4</span> 隐状态送入 <span class="font-mono">LM Head</span> 产出首个生成词 <span class="font-mono">G1="="</span>':''}。`:decMsg(t));
     t++;
     if(t<4)setTimeout(step,1000);
     else setTimeout(()=>{anim=null;busy=false;if(kind==='pre')prefilled=true;drawKV();
-      if(kind==='dec')msg(`G${G} 走完 4 步后由 LM Head 输出。可以继续生成，或切换上方方案对比缓存格数。`);else idleMsg();},1000);};
+      const k=STRATS[strat].keep;
+      const endNote=k===null?'4 步 K、V 均已存入持久缓存。':(k===4?'4 步均值已存入缓存，第 1～4 步暂存张量已全部释放。':`仅 <span class="font-mono">G${G}</span> 第 ${k+1} 步 K、V 存入持久缓存，其余 3 步临时 K、V 均已在各自步末释放。`);
+      if(kind==='dec'){
+        const outTok=GTOKS[G];
+        const nextHint=(G>=GMAX)?`产出的 <span class="font-mono">${outTok}</span> 为结束符，生成直接终止，无需再送回模型。`:`刚产出的 <span class="font-mono">G${G+1} = ${outTok}</span> 将作为下一轮（解码第 ${G+1} 轮）送回最前端 <span class="font-mono">Embedding</span> 的唯一输入。`;
+        msg(`<b>解码第 ${G} 轮完成</b>（输入 <span class="font-mono">G${G}=${GTOKS[G-1]}</span> 走完 4 步 → 经 <span class="font-mono">LM Head</span> <b>产出新词 <span class="font-mono" style="color:var(--warning)">G${G+1} = ${outTok}</span></b>）：${endNote}${nextHint}`);
+      }else idleMsg();},1000);};
   step();
 }
 document.getElementById('preBtn').onclick=()=>{if(!busy&&!prefilled)run('pre');};
